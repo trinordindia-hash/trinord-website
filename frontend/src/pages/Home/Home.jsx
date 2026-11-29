@@ -11,6 +11,8 @@ import SafeImage from '../../components/common/SafeImage'
 import ContactCTA from '../../components/common/ContactCTA'
 import SolutionGrid from '../../components/solutions/SolutionGrid'
 import FeaturedProducts from '../../components/home/FeaturedProducts'
+import HeroSection from '../../components/home/HeroSection'
+import CompanyStats from '../../components/home/CompanyStats'
 
 export default function Home() {
   useEffect(() => { document.title = 'TRINORD PVT. LTD. | Corporate Solutions' }, [])
@@ -19,19 +21,8 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
-        <div className="container hero-content">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <div className="eyebrow" style={{ color: '#f58220' }}>TRINORD PVT. LTD.</div>
-            <h1>{t.heroTitle}</h1>
-            <p>{t.heroText}</p>
-            <div className="hero-actions">
-              <Link className="btn btn-primary" to="/business">{t.explore}<ArrowRight size={18} /></Link>
-              <Link className="btn btn-outline" to="/contact">{t.contact}</Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <HeroSection />
+      <CompanyStats />
       <section className="section">
         <div className="container grid-2">
           <motion.div className="feature-image" initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
