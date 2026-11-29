@@ -1,0 +1,15 @@
+export const galleryImages=[
+{image:'/assets/brochure/Smart%20Home%20Security%20System.png',en:'Security systems and technology solutions',mr:'सुरक्षा प्रणाली आणि तंत्रज्ञान समाधान'},
+{image:'/assets/brochure/fire-safety.png',en:'Fire and safety technology',mr:'फायर आणि सेफ्टी तंत्रज्ञान'},
+{image:'/assets/brochure/fire%20and%20safety.jpeg',en:'Fire safety equipment',mr:'फायर सेफ्टी उपकरणे'},
+{image:'/assets/brochure/networking-servers.png',en:'Networking and servers',mr:'नेटवर्किंग आणि सर्व्हर्स'},
+{image:'/assets/brochure/License%20Software.jpg',en:'Licensed software',mr:'परवाना सॉफ्टवेअर'},
+{image:'/assets/brochure/Smart%20Interactive%20Panel%20.png',en:'Smart interactive panel',mr:'स्मार्ट इंटरॅक्टिव्ह पॅनल'},
+{image:'/assets/brochure/Attendance%20System%20.png',en:'Attendance system',mr:'अटेंडन्स सिस्टम'},
+{image:'/assets/brochure/face%20and%20biometric%20.png',en:'Face and biometric attendance system',mr:'फेस आणि बायोमेट्रिक अटेंडन्स सिस्टम'},
+{image:'/assets/brochure/POS%20billing%20machine%20.png',en:'POS billing machine',mr:'POS बिलिंग मशीन'},
+{image:'/assets/brochure/smart%20door%20lock%20.png',en:'Smart door lock',mr:'स्मार्ट डोअर लॉक'},
+{image:'/assets/brochure/access-communication.png',en:'Access and communication products',mr:'प्रवेश आणि संवाद उत्पादने'},
+{image:'/assets/brochure/home-audio-cinema-gaming.png',en:'Home audio, cinema and gaming',mr:'होम ऑडिओ, सिनेमा आणि गेमिंग'},
+{image:'/assets/brochure/gamining.jpg',en:'Gaming and graphics computers',mr:'गेमिंग आणि ग्राफिक्स कॉम्प्युटर'},
+{image:'/assets/brochure/Asset%20Services.png',en:'Asset services',mr:'अॅसेट सेवा'}]
