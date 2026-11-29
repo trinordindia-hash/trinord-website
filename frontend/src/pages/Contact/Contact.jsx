@@ -17,26 +17,26 @@ export default function Contact() {
         title={language === 'en' ? 'Contact Us' : 'संपर्क'}
         copy={language === 'en' ? 'Send an enquiry or contact the Trinord team directly.' : 'चौकशी पाठवा किंवा Trinord टीमशी थेट संपर्क साधा.'}
       />
-      <section className="section">
-        <div className="container contact-grid">
+      <section className="py-[88px] max-[640px]:py-[58px]">
+        <div className="mx-auto grid w-[min(1180px,calc(100%-40px))] grid-cols-[0.8fr_1.2fr] gap-[50px] max-[980px]:grid-cols-1 max-[640px]:w-[calc(100%-28px)]">
           <div>
-            <h2 className="section-title" style={{ fontSize: 38 }}>{language === 'en' ? 'Contact Information' : 'संपर्क माहिती'}</h2>
-            <div className="contact-info">
-              <div className="contact-row"><MapPin /><span>{COMPANY.address}</span></div>
+            <h2 className="mb-[18px] text-[38px] font-bold text-[#064675]">{language === 'en' ? 'Contact Information' : 'संपर्क माहिती'}</h2>
+            <div className="bg-[#f5f7fa] p-8">
+              <div className="my-[18px] flex gap-3"><MapPin className="shrink-0 text-[#f58220]" /><span>{COMPANY.address}</span></div>
               {COMPANY.phones.map((phone, index) => (
-                <div className="contact-row" key={phone}><Phone /><a href={`tel:${COMPANY.phoneLinks[index]}`}>{phone}</a></div>
+                <div className="my-[18px] flex gap-3" key={phone}><Phone className="shrink-0 text-[#f58220]" /><a href={`tel:${COMPANY.phoneLinks[index]}`}>{phone}</a></div>
               ))}
-              <div className="contact-row"><Mail /><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></div>
-              <div className="contact-row"><span>GSTIN: {COMPANY.gstin}</span></div>
+              <div className="my-[18px] flex gap-3"><Mail className="shrink-0 text-[#f58220]" /><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></div>
+              <div className="my-[18px] flex gap-3"><span>GSTIN: {COMPANY.gstin}</span></div>
             </div>
-            <WhatsAppButton className="btn btn-primary" >
-              <span style={{ marginTop: 18 }}>WhatsApp</span>
+            <WhatsAppButton className="mt-[18px] inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-[#f58220] px-5 font-extrabold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#dd7316]">
+              <span>WhatsApp</span>
             </WhatsAppButton>
           </div>
           <ContactForm />
         </div>
-        <div className="container" style={{ marginTop: 50 }}>
-          <iframe title="Trinord location" src="https://www.google.com/maps?q=Savedi,Ahilyanagar,Maharashtra&output=embed" width="100%" height="360" style={{ border: 0 }} loading="lazy" />
+        <div className="mx-auto mt-[50px] w-[min(1180px,calc(100%-40px))] max-[640px]:w-[calc(100%-28px)]">
+          <iframe className="h-[360px] w-full border-0" title="Trinord location" src="https://www.google.com/maps?q=Savedi,Ahilyanagar,Maharashtra&output=embed" loading="lazy" />
         </div>
       </section>
     </>

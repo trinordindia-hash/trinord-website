@@ -4,7 +4,7 @@ import MainLayout from './layouts/MainLayout'
 import AdminLayout from './layouts/AdminLayout'
 import Home from './pages/Home/Home'
 import About from './pages/About/About'
-import Solutions from './pages/Solutions/Solutions'
+import Business from './pages/Business/Business'
 import Products from './pages/Products/Products'
 import Gallery from './pages/Gallery/Gallery'
 import Contact from './pages/Contact/Contact'
@@ -25,7 +25,7 @@ export default function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
-                <Route path="/business" element={<Solutions />} />
+                <Route path="/business" element={<Business />} />
                 <Route path="/products" element={<Products />} />
                 <Route path="/gallery" element={<Gallery />} />
                 <Route path="/contact" element={<Contact />} />

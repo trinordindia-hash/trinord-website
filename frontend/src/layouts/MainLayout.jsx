@@ -18,7 +18,7 @@ export default function MainLayout({ children }) {
       <Header />
       <main>{children}</main>
       <Footer />
-      <a className="whatsapp-float" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp">
+      <a className="fixed right-[22px] bottom-[22px] z-[45] grid size-14 place-items-center rounded-full bg-[#25d366] text-white shadow-[0_10px_30px_rgba(0,0,0,0.18)]" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp">
         <MessageCircle />
       </a>
     </>

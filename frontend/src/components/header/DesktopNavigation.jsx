@@ -8,9 +8,12 @@ export default function DesktopNavigation({ open }) {
   const { language } = useLanguage()
   const labels = translations[language].nav
   return (
-    <nav className={`nav-links ${open ? 'open' : ''}`} aria-label="Primary navigation">
+    <nav
+      className={`flex items-center gap-6 max-[980px]:absolute max-[980px]:top-[82px] max-[980px]:right-0 max-[980px]:left-0 max-[980px]:flex-col max-[980px]:items-start max-[980px]:border-b max-[980px]:border-[#e7edf2] max-[980px]:bg-white max-[980px]:p-5 max-[640px]:top-[72px] ${open ? 'max-[980px]:flex' : 'max-[980px]:hidden'}`}
+      aria-label="Primary navigation"
+    >
       {labels.map((label, index) => (
-        <NavLink key={navigationPaths[index]} to={navigationPaths[index]} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+        <NavLink key={navigationPaths[index]} to={navigationPaths[index]} className={({ isActive }) => `text-sm font-bold transition ${isActive ? 'text-[#f58220]' : 'text-[#435565] hover:text-[#f58220]'}`}>
           {label}
         </NavLink>
       ))}
