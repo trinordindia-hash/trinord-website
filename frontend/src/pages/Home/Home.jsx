@@ -11,6 +11,16 @@ import { solutions } from '../../data/solutions'
 import ContactCTA from '../../components/common/ContactCTA'
 import SafeImage from '../../components/common/SafeImage'
 
+const partners = [
+  { name: 'Akaya', image: '/assets/PATNER/AKAYA.jpeg' },
+  { name: 'Baraskar Furniture', image: '/assets/PATNER/BARASKAR.jpeg' },
+  { name: 'CIE India', image: '/assets/PATNER/CIE.jpeg' },
+  { name: 'Jyoti Kranti Co-operative Credit Society', image: '/assets/PATNER/JOTI%20KRANTI.jpeg' },
+  { name: 'Kaipattaru', image: '/assets/PATNER/KAIPATTARU.jpeg' },
+  { name: 'Om Sai Enterprises', image: '/assets/PATNER/OM%20SAI%20ENTERPRISES.jpeg' },
+  { name: 'R.R. Enterprises', image: '/assets/PATNER/RR%20ENTERPRISES.jpeg' },
+]
+
 function CountUp({ value }) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, amount: 0.6 })
@@ -234,6 +244,27 @@ export default function Home() {
         </div>
       </section>
       <ContactCTA />
+      <section className="bg-[#f5f7fa] py-[72px] max-[640px]:py-[52px]" aria-labelledby="partners-heading">
+        <div className="mx-auto w-[min(1180px,calc(100%-40px))] max-[640px]:w-[calc(100%-28px)]">
+          <div className="mb-9 text-center">
+            <div className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#f58220]">
+              {language === 'en' ? 'Our Partners' : 'आमचे भागीदार'}
+            </div>
+            <h2 id="partners-heading" className="my-[10px] text-[clamp(30px,4vw,44px)] leading-tight font-bold tracking-[-0.04em] text-[#064675]">
+              {language === 'en' ? 'Trusted Partnerships' : 'विश्वासू भागीदारी'}
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {partners.map(partner => (
+              <div className="flex min-h-[176px] items-center justify-center rounded-sm border border-[#e3e9ef] bg-white p-5 transition-shadow hover:shadow-md" key={partner.name}>
+                <div className="flex h-[124px] w-full items-center justify-center">
+                  <img className="max-h-full max-w-full object-contain" src={partner.image} alt={partner.name} loading="lazy" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   )
 }
