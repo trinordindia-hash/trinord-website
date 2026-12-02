@@ -27,7 +27,6 @@ export default function Contact() {
                 <div className="my-[18px] flex gap-3" key={phone}><Phone className="shrink-0 text-[#f58220]" /><a href={`tel:${COMPANY.phoneLinks[index]}`}>{phone}</a></div>
               ))}
               <div className="my-[18px] flex gap-3"><Mail className="shrink-0 text-[#f58220]" /><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></div>
-              <div className="my-[18px] flex gap-3"><span>GSTIN: {COMPANY.gstin}</span></div>
             </div>
             <WhatsAppButton className="mt-[18px] inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-[#f58220] px-5 font-extrabold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#dd7316]">
               <span>WhatsApp</span>

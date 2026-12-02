@@ -1,6 +1,6 @@
 export const COMPANY = {
   name: 'TRINORD PVT. LTD.',
-  phones: ['+91 90 11 6666 94', '+91 91 25 23 25 25'],
+  phones: ['+91 7507 192 292', '+91 90 11 6666 94'],
   phoneLinks: ['+917507192292', '+919021666633'],
   email: 'trinordindia@gmail.com',
   address: 'Indraprastha Colony, Near Auxilium School, Manmad Road, Savedi, Ahilyanagar - 414003 MH.',

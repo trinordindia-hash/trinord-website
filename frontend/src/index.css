@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  font-family: Inter, "Noto Sans Devanagari", system-ui, sans-serif;
+  font-family: "Century Gothic", "Noto Sans Devanagari", Arial, sans-serif;
   color: #182b3a;
   background: #fff;
   font-synthesis: none;

@@ -17,17 +17,8 @@ export default function Footer() {
             </Link>
             <p className="max-w-[290px] leading-[1.7]">COMMITMENT OF SATISFACTION!</p>
           </div>
-          <div>
-            <h4 className="mb-[18px] font-bold text-white">{language === 'en' ? 'Company' : 'कंपनी'}</h4>
-            <Link className="my-2 block text-sm hover:text-white" to="/about">{t.nav[1]}</Link>
-            <Link className="my-2 block text-sm hover:text-white" to="/business">{t.nav[2]}</Link>
-            <Link className="my-2 block text-sm hover:text-white" to="/gallery">{t.nav[4]}</Link>
-          </div>
-          <div>
-            <h4 className="mb-[18px] font-bold text-white">{language === 'en' ? 'Explore' : 'जाणून घ्या'}</h4>
-            <Link className="my-2 block text-sm hover:text-white" to="/products">{t.nav[3]}</Link>
-            <Link className="my-2 block text-sm hover:text-white" to="/contact">{t.nav[5]}</Link>
-          </div>
+          
+         
           <div>
             <h4 className="mb-[18px] font-bold text-white">{language === 'en' ? 'Contact' : 'संपर्क'}</h4>
             {COMPANY.phones.map((phone, index) => (
@@ -38,7 +29,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-[42px] flex justify-between border-t border-white/10 pt-5 text-[13px] max-[640px]:flex-col max-[640px]:gap-2">
-          <span>© {new Date().getFullYear()} {COMPANY.name}</span>
+          <span>© since 2022 {COMPANY.name}</span>
           <span>GSTIN: {COMPANY.gstin}</span>
         </div>
       </div>
