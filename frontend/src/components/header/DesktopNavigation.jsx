@@ -13,7 +13,11 @@ export default function DesktopNavigation({ open }) {
       aria-label="Primary navigation"
     >
       {labels.map((label, index) => (
-        <NavLink key={navigationPaths[index]} to={navigationPaths[index]} className={({ isActive }) => `text-sm font-bold transition ${isActive ? 'text-[#f58220]' : 'text-[#435565] hover:text-[#f58220]'}`}>
+        <NavLink
+          key={navigationPaths[index]}
+          to={navigationPaths[index]}
+          className={({ isActive }) => `inline-flex border-b-2 pb-1 text-sm font-bold transition-colors ${isActive ? 'border-[#f58220] text-[#f58220]' : 'border-transparent text-[#435565] hover:border-[#f58220] hover:text-[#f58220]'}`}
+        >
           {label}
         </NavLink>
       ))}

@@ -8,7 +8,8 @@ import { useWhatsApp } from '../hooks/useWhatsApp'
 export default function MainLayout({ children }) {
   const location = useLocation()
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' })
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    window.scrollTo({ top: 0, behavior })
   }, [location.pathname])
 
   const whatsappUrl = useWhatsApp()
