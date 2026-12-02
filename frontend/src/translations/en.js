@@ -1,5 +1,5 @@
 export default {
-  nav: ['Home', 'About Us', 'Our Business', 'Products', 'Gallery', 'Contact Us'],
+  nav: ['HOME', 'PROCUCTS', 'WE DEAL WITH','GALLERY', 'ABOUT US',  'CONTACT US'],
   explore: 'Explore Our Business',
   contact: 'Contact Us',
   heroTitle: 'Security and Technology Solutions',

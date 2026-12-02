@@ -24,7 +24,11 @@ export default function Contact() {
             <div className="bg-[#f5f7fa] p-8">
               <div className="my-[18px] flex gap-3"><MapPin className="shrink-0 text-[#f58220]" /><span>{COMPANY.address}</span></div>
               {COMPANY.phones.map((phone, index) => (
-                <div className="my-[18px] flex gap-3" key={phone}><Phone className="shrink-0 text-[#f58220]" /><a href={`tel:${COMPANY.phoneLinks[index]}`}>{phone}</a></div>
+                <div className="my-[18px] flex gap-3" key={phone}>
+                  <Phone className="shrink-0 text-[#f58220]" />
+                  <span className="font-semibold">{index === 0 ? (language === 'en' ? 'Support' : 'सपोर्ट') : (language === 'en' ? 'Business' : 'व्यवसाय')}:</span>
+                  <a href={`tel:${COMPANY.phoneLinks[index]}`}>{phone}</a>
+                </div>
               ))}
               <div className="my-[18px] flex gap-3"><Mail className="shrink-0 text-[#f58220]" /><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></div>
             </div>

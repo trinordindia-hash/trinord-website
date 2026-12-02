@@ -15,7 +15,7 @@ export default function Footer() {
               <img className="size-[42px] shrink-0 rounded-full object-cover" src="/assets/trinord-logo.png" alt="" />
               <span className="text-[#f58220]">TRINORD</span>
             </Link>
-            <p className="max-w-[290px] leading-[1.7]">COMMITMENT OF SATISFACTION!</p>
+            <p className="max-w-[290px] leading-[1.7]">commitment of  satisfaction!</p>
           </div>
           
          
@@ -29,7 +29,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-[42px] flex justify-between border-t border-white/10 pt-5 text-[13px] max-[640px]:flex-col max-[640px]:gap-2">
-          <span>© since 2022 {COMPANY.name}</span>
+          <span>© SINCE 2022 {COMPANY.name}</span>
           <span>GSTIN: {COMPANY.gstin}</span>
         </div>
       </div>

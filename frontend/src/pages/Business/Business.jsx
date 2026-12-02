@@ -8,14 +8,14 @@ import WhatsAppButton from '../../components/common/WhatsAppButton'
 import SafeImage from '../../components/common/SafeImage'
 
 export default function Business() {
-  useEffect(() => { document.title = 'Our Business | TRINORD PVT. LTD.' }, [])
+  useEffect(() => { document.title = 'We Deal With | TRINORD PVT. LTD.' }, [])
   const { language } = useLanguage()
 
   return (
     <>
       <PageHero
         eyebrow={language === 'en' ? 'Our Capabilities' : 'आमची क्षमता'}
-        title={language === 'en' ? 'Our Business' : 'आमचा व्यवसाय'}
+        title={language === 'en' ? 'We Deal With' : 'आमचा व्यवसाय'}
         copy={language === 'en' ? 'A focused overview of Trinord’s represented product and solution sectors.' : 'Trinord ने प्रतिनिधित्व केलेल्या उत्पादन आणि समाधान क्षेत्रांचा विहंगावलोकन.'}
       />
       <section className="py-[88px] max-[640px]:py-[58px]">

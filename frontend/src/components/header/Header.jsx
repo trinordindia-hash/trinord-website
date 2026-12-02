@@ -17,7 +17,7 @@ export default function Header() {
       <div className="mx-auto flex h-full w-[min(1180px,calc(100%-40px))] items-center justify-between max-[640px]:w-[calc(100%-28px)]">
         <Link className="flex items-center gap-2 text-[27px] font-black tracking-[-0.04em] text-[#064675]" to="/" aria-label="Trinord homepage">
           <img className="size-[42px] shrink-0 rounded-full object-cover" src="/assets/trinord-logo.png" alt="" />
-          <span className="text-[#f58220]">TRINORD</span>
+          <span className="text-[#f58220]">TRINORD PVT. LTD.</span>
         </Link>
         <DesktopNavigation open={open} />
         <button className="hidden cursor-pointer border-0 bg-transparent text-[#064675] max-[980px]:block" type="button" onClick={() => setOpen(value => !value)} aria-label="Toggle navigation">
