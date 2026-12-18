@@ -1,7 +1,7 @@
 export const galleryImages=[
 {image:'/assets/brochure/Smart%20Home%20Security%20System.png',en:'Security systems and technology solutions',mr:'सुरक्षा प्रणाली आणि तंत्रज्ञान समाधान'},
 {image:'/assets/brochure/fire-safety.png',en:'Fire and safety technology',mr:'फायर आणि सेफ्टी तंत्रज्ञान'},
-{image:'/assets/brochure/fire%20and%20safety.jpeg',en:'Fire safety equipment',mr:'फायर सेफ्टी उपकरणे'},
+{image:'/assets/brochure/fire%20and%20safety.jpeg',en:'Fire safety equipment',mr:'फायर सेफ्टी उपकरणे',description:{en:'Fire safety equipment designed to help protect people and premises.',mr:'लोक आणि परिसराच्या सुरक्षेसाठी फायर सेफ्टी उपकरणे.'}},
 {image:'/assets/brochure/networking-servers.png',en:'Networking and servers',mr:'नेटवर्किंग आणि सर्व्हर्स'},
 {image:'/assets/brochure/License%20Software.jpg',en:'Licensed software',mr:'परवाना सॉफ्टवेअर'},
 {image:'/assets/brochure/Smart%20Interactive%20Panel%20.png',en:'Smart interactive panel',mr:'स्मार्ट इंटरॅक्टिव्ह पॅनल'},

@@ -1,20 +1,17 @@
-import { Link } from 'react-router-dom'
 import { useLanguage } from '../../hooks/useLanguage'
-import { translations } from '../../translations'
 import { COMPANY } from '../../utils/constants'
 export default function Footer() {
   const { language } = useLanguage()
-  const t = translations[language]
 
   return (
     <footer className="bg-[#09283e] py-16 pb-6 text-[#d3dfe7]">
       <div className="mx-auto w-[min(1180px,calc(100%-40px))] max-[640px]:w-[calc(100%-28px)]">
         <div className="grid grid-cols-[1.5fr_1fr_1fr_1.2fr] gap-10 max-[980px]:grid-cols-2 max-[640px]:grid-cols-1">
           <div>
-            <Link className="flex items-center gap-2 text-[27px] font-black tracking-[-0.04em] text-white" to="/">
+            <a className="flex items-center gap-2 text-[27px] font-black tracking-[-0.04em] text-white" href="#home">
               <img className="size-[42px] shrink-0 rounded-full object-cover" src="/assets/trinord-logo.png" alt="" />
               <span className="text-[#f58220]">TRINORD</span>
-            </Link>
+            </a>
             <p className="max-w-[290px] leading-[1.7]">commitment of  satisfaction!</p>
           </div>
           

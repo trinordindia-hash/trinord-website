@@ -17,11 +17,11 @@ export default function Contact() {
         title={language === 'en' ? 'Contact Us' : 'संपर्क'}
         copy={language === 'en' ? 'Send an enquiry or contact the Trinord team directly.' : 'चौकशी पाठवा किंवा Trinord टीमशी थेट संपर्क साधा.'}
       />
-      <section className="py-[88px] max-[640px]:py-[58px]">
+      <section className="bg-[#fff8f1] py-[88px] max-[640px]:py-[58px]">
         <div className="mx-auto grid w-[min(1180px,calc(100%-40px))] grid-cols-[0.8fr_1.2fr] gap-[50px] max-[980px]:grid-cols-1 max-[640px]:w-[calc(100%-28px)]">
           <div>
             <h2 className="mb-[18px] text-[38px] font-bold text-[#064675]">{language === 'en' ? 'Contact Information' : 'संपर्क माहिती'}</h2>
-            <div className="bg-[#f5f7fa] p-8">
+            <div className="border-l-4 border-[#f58220] bg-white p-8 shadow-sm">
               <div className="my-[18px] flex gap-3"><MapPin className="shrink-0 text-[#f58220]" /><span>{COMPANY.address}</span></div>
               {COMPANY.phones.map((phone, index) => (
                 <div className="my-[18px] flex gap-3" key={phone}>
@@ -39,7 +39,7 @@ export default function Contact() {
           <ContactForm />
         </div>
         <div className="mx-auto mt-[50px] w-[min(1180px,calc(100%-40px))] max-[640px]:w-[calc(100%-28px)]">
-          <iframe className="h-[360px] w-full border-0" title="Trinord location" src="https://www.google.com/maps?q=Savedi,Ahilyanagar,Maharashtra&output=embed" loading="lazy" />
+          <iframe className="h-[360px] w-full border-0 shadow-md" title="Trinord location" src="https://www.google.com/maps?q=Savedi,Ahilyanagar,Maharashtra&output=embed" loading="lazy" />
         </div>
       </section>
     </>

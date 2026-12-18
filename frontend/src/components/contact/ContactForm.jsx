@@ -20,7 +20,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="grid gap-[14px]" onSubmit={submit}>
+    <form className="grid gap-[14px] border border-[#f0dfcf] bg-white p-8 shadow-sm" onSubmit={submit}>
       <div className="grid gap-[7px]"><label className="text-[13px] font-extrabold text-[#064675]">{language === 'en' ? 'Name' : 'नाव'} *</label><input className="w-full rounded-[3px] border border-[#dce4ea] bg-white px-[14px] py-[13px] outline-none focus:border-[#064675]" name="name" required minLength={2} /></div>
       <div className="grid gap-[7px]"><label className="text-[13px] font-extrabold text-[#064675]">{language === 'en' ? 'Phone' : 'फोन'} *</label><input className="w-full rounded-[3px] border border-[#dce4ea] bg-white px-[14px] py-[13px] outline-none focus:border-[#064675]" name="phone" required pattern="[0-9+\s()-]{7,20}" /></div>
       <div className="grid gap-[7px]"><label className="text-[13px] font-extrabold text-[#064675]">{language === 'en' ? 'Email' : 'ई-मेल'}</label><input className="w-full rounded-[3px] border border-[#dce4ea] bg-white px-[14px] py-[13px] outline-none focus:border-[#064675]" name="email" type="email" /></div>

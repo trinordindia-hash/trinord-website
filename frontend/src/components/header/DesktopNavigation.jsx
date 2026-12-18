@@ -1,10 +1,9 @@
-import { NavLink } from 'react-router-dom'
 import { useLanguage } from '../../hooks/useLanguage'
 import { translations } from '../../translations'
-import { navigationPaths } from '../../data/navigation'
+import { navigationSections } from '../../data/navigation'
 import LanguageSwitcher from './LanguageSwitcher'
 
-export default function DesktopNavigation({ open }) {
+export default function DesktopNavigation({ open, onNavigate }) {
   const { language } = useLanguage()
   const labels = translations[language].nav
   return (
@@ -13,13 +12,14 @@ export default function DesktopNavigation({ open }) {
       aria-label="Primary navigation"
     >
       {labels.map((label, index) => (
-        <NavLink
-          key={navigationPaths[index]}
-          to={navigationPaths[index]}
-          className={({ isActive }) => `inline-flex border-b-2 pb-1 text-sm font-bold transition-colors ${isActive ? 'border-[#f58220] text-[#f58220]' : 'border-transparent text-[#435565] hover:border-[#f58220] hover:text-[#f58220]'}`}
+        <a
+          key={navigationSections[index]}
+          href={`#${navigationSections[index]}`}
+          onClick={onNavigate}
+          className="inline-flex border-b-2 border-transparent pb-1 text-sm font-bold text-[#435565] transition-colors hover:border-[#f58220] hover:text-[#f58220]"
         >
           {label}
-        </NavLink>
+        </a>
       ))}
       <LanguageSwitcher />
     </nav>

@@ -1,9 +1,7 @@
 export default {
-  nav: ['HOME', 'PROCUCTS', 'WE DEAL WITH','GALLERY', 'ABOUT US',  'CONTACT US'],
+  nav: ['HOME', 'PRODUCTS', 'WE DEAL WITH', 'GALLERY', 'ABOUT US', 'CONTACT US'],
   explore: 'Explore Our Business',
   contact: 'Contact Us',
-  heroTitle: 'Security and Technology Solutions',
-  heroText: 'Security, networking, software, access, communication, audio, computing and asset services from the brochure.',
   heroCarousel: 'Business image highlights',
   heroCarouselSlides: 'Choose a business image',
   previousSlide: 'Previous slide',
