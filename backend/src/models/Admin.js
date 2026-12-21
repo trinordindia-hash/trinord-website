@@ -9,6 +9,8 @@ const adminSchema=new mongoose.Schema({
 },{timestamps:true})
 
 adminSchema.methods.comparePassword=function(password){return bcrypt.compare(password,this.passwordHash)}
+adminSchema.statics.isValidPassword=password=>
+  typeof password==='string'&&password.trim().length>0&&!bcrypt.truncates(password)&&[...password].length>=8
 adminSchema.statics.hashPassword=password=>bcrypt.hash(password,12)
 
 module.exports=mongoose.model('Admin',adminSchema)

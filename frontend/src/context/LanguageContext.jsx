@@ -1,6 +1,6 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
-const LanguageContext = createContext()
+import { LanguageContext } from '../hooks/useLanguage'
 
 export function LanguageProvider({ children }) {
   const [language, setLanguage] = useState(() => localStorage.getItem('trinord-language') || 'en')
@@ -11,5 +11,3 @@ export function LanguageProvider({ children }) {
   const value = useMemo(() => ({ language, setLanguage }), [language])
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
 }
-
-export function useLanguage() { return useContext(LanguageContext) }

@@ -1,0 +1,633 @@
+{
+  "business-areas": [
+    {
+      "_id": "ba0000000000000000000001",
+      "imageUrl": "/assets/brochure/Smart%20Home%20Security%20System.png",
+      "active": true,
+      "slug": "security",
+      "name": {
+        "en": "Security Systems",
+        "mr": "सुरक्षा प्रणाली"
+      },
+      "shortDescription": {
+        "en": "Security systems and fire & safety solutions.",
+        "mr": "सुरक्षा प्रणाली आणि फायर व सेफ्टी समाधान."
+      },
+      "description": {
+        "en": "Security systems designed to help protect people, premises and assets.",
+        "mr": "लोक, परिसर आणि मालमत्तेच्या सुरक्षेसाठी सुरक्षा प्रणाली."
+      }
+    },
+    {
+      "_id": "ba0000000000000000000002",
+      "imageUrl": "/assets/brochure/networking-servers.png",
+      "active": true,
+      "slug": "networking",
+      "name": {
+        "en": "Networking & Servers",
+        "mr": "नेटवर्किंग आणि सर्व्हर्स"
+      },
+      "shortDescription": {
+        "en": "Networking, server and infrastructure solutions.",
+        "mr": "नेटवर्किंग, सर्व्हर आणि पायाभूत सुविधा समाधान."
+      },
+      "description": {
+        "en": "Networking and server solutions for connected business environments.",
+        "mr": "कनेक्टेड व्यावसायिक वातावरणासाठी नेटवर्किंग आणि सर्व्हर समाधान."
+      }
+    },
+    {
+      "_id": "ba0000000000000000000003",
+      "imageUrl": "/assets/brochure/License%20Software.jpg",
+      "active": true,
+      "slug": "software",
+      "name": {
+        "en": "License Software",
+        "mr": "परवाना सॉफ्टवेअर"
+      },
+      "shortDescription": {
+        "en": "Accounting, banking, HRMS, store and inventory, and Microsoft software.",
+        "mr": "अकाउंटिंग, बँकिंग, HRMS, स्टोअर व इन्व्हेंटरी आणि Microsoft सॉफ्टवेअर."
+      },
+      "description": {
+        "en": "Licensed software for accounting, banking, HRMS, store and inventory management, and Microsoft use.",
+        "mr": "अकाउंटिंग, बँकिंग, HRMS, स्टोअर व इन्व्हेंटरी व्यवस्थापन आणि Microsoft वापरासाठी परवाना सॉफ्टवेअर."
+      }
+    },
+    {
+      "_id": "ba0000000000000000000004",
+      "imageUrl": "/assets/brochure/Smart%20Interactive%20Panel%20.png",
+      "active": true,
+      "slug": "interactive",
+      "name": {
+        "en": "Smart Interactive Panel",
+        "mr": "स्मार्ट इंटरॅक्टिव्ह पॅनल"
+      },
+      "shortDescription": {
+        "en": "Smart interactive panels for presentations and learning.",
+        "mr": "सादरीकरण आणि शिक्षणासाठी स्मार्ट इंटरॅक्टिव्ह पॅनल."
+      },
+      "description": {
+        "en": "Smart interactive panel solutions for collaborative presentations and learning.",
+        "mr": "सहकार्यपूर्ण सादरीकरण आणि शिक्षणासाठी स्मार्ट इंटरॅक्टिव्ह पॅनल समाधान."
+      }
+    },
+    {
+      "_id": "ba0000000000000000000005",
+      "imageUrl": "/assets/brochure/Attendance%20System%20.png",
+      "active": true,
+      "slug": "attendance-pos",
+      "name": {
+        "en": "Attendance & POS",
+        "mr": "अटेंडन्स आणि POS"
+      },
+      "shortDescription": {
+        "en": "Face and biometric attendance systems and POS billing machines.",
+        "mr": "फेस व बायोमेट्रिक अटेंडन्स सिस्टम आणि POS बिलिंग मशीन."
+      },
+      "description": {
+        "en": "Face and biometric attendance systems, including ID/NFC card attendance, and POS billing machines with thermal paper rolls.",
+        "mr": "ID/NFC कार्ड अटेंडन्ससह फेस व बायोमेट्रिक अटेंडन्स सिस्टम आणि थर्मल पेपर रोलसह POS बिलिंग मशीन."
+      }
+    },
+    {
+      "_id": "ba0000000000000000000006",
+      "imageUrl": "/assets/brochure/access-communication.png",
+      "active": true,
+      "slug": "access-communication",
+      "name": {
+        "en": "Access & Communication",
+        "mr": "प्रवेश आणि संवाद"
+      },
+      "shortDescription": {
+        "en": "Smart door locks, video door phones, telephone intercoms, IPBX, EPBX and walkie talkies.",
+        "mr": "स्मार्ट डोअर लॉक, व्हिडिओ डोअर फोन, टेलिफोन इंटरकॉम, IPBX, EPBX आणि वॉकी-टॉकी."
+      },
+      "description": {
+        "en": "Access control and communication products including smart door locks, video door phones, telephone intercoms, IPBX, EPBX and walkie talkies.",
+        "mr": "स्मार्ट डोअर लॉक, व्हिडिओ डोअर फोन, टेलिफोन इंटरकॉम, IPBX, EPBX आणि वॉकी-टॉकीसह प्रवेश नियंत्रण व संवाद उत्पादने."
+      }
+    },
+    {
+      "_id": "ba0000000000000000000007",
+      "imageUrl": "/assets/brochure/home-audio-cinema-gaming.png",
+      "active": true,
+      "slug": "audio-gaming",
+      "name": {
+        "en": "Home Audio, Cinema & Gaming",
+        "mr": "होम ऑडिओ, सिनेमा आणि गेमिंग"
+      },
+      "shortDescription": {
+        "en": "Projectors, LEDs, audio systems, auto recliner chairs, gaming and graphics computers.",
+        "mr": "प्रोजेक्टर, LED, ऑडिओ सिस्टम, ऑटो रिक्लायनर चेअर आणि गेमिंग व ग्राफिक्स कॉम्प्युटर."
+      },
+      "description": {
+        "en": "Home audio and cinema products, plus gaming and graphics computers.",
+        "mr": "होम ऑडिओ व सिनेमा उत्पादने तसेच गेमिंग व ग्राफिक्स कॉम्प्युटर."
+      }
+    },
+    {
+      "_id": "ba0000000000000000000008",
+      "imageUrl": "/assets/brochure/Asset%20Services.png",
+      "active": true,
+      "slug": "asset-services",
+      "name": {
+        "en": "Asset Services",
+        "mr": "अॅसेट सेवा"
+      },
+      "shortDescription": {
+        "en": "Rental basis assets, annual maintenance contract and e-waste collection.",
+        "mr": "भाडेतत्त्वावरील अॅसेट, वार्षिक देखभाल करार आणि ई-कचरा संकलन."
+      },
+      "description": {
+        "en": "The brochure also presents rental basis assets, annual maintenance contract and e-waste collection services.",
+        "mr": "ब्रोशरमध्ये भाडेतत्त्वावरील अॅसेट, वार्षिक देखभाल करार आणि ई-कचरा संकलन सेवांचा समावेश आहे."
+      }
+    }
+  ],
+  "products": [
+    {
+      "_id": "cd0000000000000000000001",
+      "imageUrl": "/assets/brochure/Smart%20Home%20Security%20System.png",
+      "active": true,
+      "category": "security",
+      "name": {
+        "en": "Security System",
+        "mr": "सुरक्षा प्रणाली"
+      },
+      "description": {
+        "en": "Security system solution for premises and asset protection.",
+        "mr": "परिसर आणि मालमत्तेच्या सुरक्षेसाठी सुरक्षा प्रणाली."
+      },
+      "featured": true
+    },
+    {
+      "_id": "cd0000000000000000000002",
+      "imageUrl": "/assets/brochure/fire-safety.png",
+      "active": true,
+      "category": "security",
+      "name": {
+        "en": "Fire & Safety",
+        "mr": "फायर आणि सेफ्टी"
+      },
+      "description": {
+        "en": "Fire and safety solution represented in the brochure.",
+        "mr": "ब्रोशरमध्ये दर्शवलेले फायर आणि सेफ्टी समाधान."
+      },
+      "featured": true
+    },
+    {
+      "_id": "cd0000000000000000000003",
+      "imageUrl": "/assets/brochure/networking-servers.png",
+      "active": true,
+      "category": "networking",
+      "name": {
+        "en": "Networking & Servers",
+        "mr": "नेटवर्किंग आणि सर्व्हर्स"
+      },
+      "description": {
+        "en": "Networking and server infrastructure solution.",
+        "mr": "नेटवर्किंग आणि सर्व्हर पायाभूत सुविधा समाधान."
+      },
+      "featured": true
+    },
+    {
+      "_id": "cd0000000000000000000004",
+      "imageUrl": "/assets/brochure/License%20Software.jpg",
+      "active": true,
+      "category": "software",
+      "name": {
+        "en": "License Software",
+        "mr": "परवाना सॉफ्टवेअर"
+      },
+      "description": {
+        "en": "Accounting, banking, HRMS, store and inventory, and Microsoft software.",
+        "mr": "अकाउंटिंग, बँकिंग, HRMS, स्टोअर व इन्व्हेंटरी आणि Microsoft सॉफ्टवेअर."
+      },
+      "featured": true
+    },
+    {
+      "_id": "cd0000000000000000000005",
+      "imageUrl": "/assets/brochure/Smart%20Interactive%20Panel%20.png",
+      "active": true,
+      "category": "interactive",
+      "name": {
+        "en": "Smart Interactive Panel",
+        "mr": "स्मार्ट इंटरॅक्टिव्ह पॅनल"
+      },
+      "description": {
+        "en": "Smart interactive panel for collaborative presentations and learning.",
+        "mr": "सहकार्यपूर्ण सादरीकरण आणि शिक्षणासाठी स्मार्ट इंटरॅक्टिव्ह पॅनल."
+      },
+      "featured": true
+    },
+    {
+      "_id": "cd0000000000000000000006",
+      "imageUrl": "/assets/brochure/face%20and%20biometric%20.png",
+      "active": true,
+      "category": "attendance-pos",
+      "name": {
+        "en": "Face & Biometric Attendance System",
+        "mr": "फेस आणि बायोमेट्रिक अटेंडन्स सिस्टम"
+      },
+      "description": {
+        "en": "Face and biometric attendance system with ID/NFC card attendance.",
+        "mr": "ID/NFC कार्ड अटेंडन्ससह फेस आणि बायोमेट्रिक अटेंडन्स सिस्टम."
+      },
+      "featured": true
+    },
+    {
+      "_id": "cd0000000000000000000007",
+      "imageUrl": "/assets/brochure/POS%20billing%20machine%20.png",
+      "active": true,
+      "category": "attendance-pos",
+      "name": {
+        "en": "POS Billing Machine",
+        "mr": "POS बिलिंग मशीन"
+      },
+      "description": {
+        "en": "POS billing machine with thermal paper roll.",
+        "mr": "थर्मल पेपर रोलसह POS बिलिंग मशीन."
+      },
+      "featured": true
+    },
+    {
+      "_id": "cd0000000000000000000008",
+      "imageUrl": "https://images.pexels.com/photos/4449786/pexels-photo-4449786.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "active": true,
+      "category": "attendance-pos",
+      "name": {
+        "en": "Silver Printer",
+        "mr": "सिल्व्हर प्रिंटर"
+      },
+      "description": {
+        "en": "Silver printer represented with the billing equipment.",
+        "mr": "बिलिंग उपकरणांसह दर्शवलेला सिल्व्हर प्रिंटर."
+      },
+      "featured": true
+    },
+    {
+      "_id": "cd0000000000000000000009",
+      "imageUrl": "https://images.pexels.com/photos/3570244/pexels-photo-3570244.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "active": true,
+      "category": "attendance-pos",
+      "name": {
+        "en": "Billing Printer (Stationery Equipment)",
+        "mr": "बिलिंग प्रिंटर (स्टेशनरी उपकरणे)"
+      },
+      "description": {
+        "en": "Billing printer and stationery equipment.",
+        "mr": "बिलिंग प्रिंटर आणि स्टेशनरी उपकरणे."
+      },
+      "featured": true
+    },
+    {
+      "_id": "cd0000000000000000000010",
+      "imageUrl": "https://images.pexels.com/photos/12935090/pexels-photo-12935090.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "active": true,
+      "category": "attendance-pos",
+      "name": {
+        "en": "Thermal Paper Roll",
+        "mr": "थर्मल पेपर रोल"
+      },
+      "description": {
+        "en": "Thermal paper roll for billing equipment.",
+        "mr": "बिलिंग उपकरणांसाठी थर्मल पेपर रोल."
+      },
+      "featured": true
+    },
+    {
+      "_id": "cd0000000000000000000011",
+      "imageUrl": "/assets/brochure/smart%20door%20lock%20.png",
+      "active": true,
+      "category": "access-communication",
+      "name": {
+        "en": "Smart Door Locks",
+        "mr": "स्मार्ट डोअर लॉक"
+      },
+      "description": {
+        "en": "Smart door lock solution.",
+        "mr": "स्मार्ट डोअर लॉक समाधान."
+      },
+      "featured": true
+    },
+    {
+      "_id": "cd0000000000000000000012",
+      "imageUrl": "https://images.pexels.com/photos/13007861/pexels-photo-13007861.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "active": true,
+      "category": "access-communication",
+      "name": {
+        "en": "Video Door Phone",
+        "mr": "व्हिडिओ डोअर फोन"
+      },
+      "description": {
+        "en": "Video door phone solution.",
+        "mr": "व्हिडिओ डोअर फोन समाधान."
+      },
+      "featured": true
+    },
+    {
+      "_id": "cd0000000000000000000013",
+      "imageUrl": "https://images.pexels.com/photos/22710744/pexels-photo-22710744.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "active": true,
+      "category": "access-communication",
+      "name": {
+        "en": "Telephone Intercom, IPBX & EPBX",
+        "mr": "टेलिफोन इंटरकॉम, IPBX आणि EPBX"
+      },
+      "description": {
+        "en": "Telephone intercom, IPBX and EPBX communication products.",
+        "mr": "टेलिफोन इंटरकॉम, IPBX आणि EPBX संवाद उत्पादने."
+      },
+      "featured": true
+    },
+    {
+      "_id": "cd0000000000000000000014",
+      "imageUrl": "/assets/brochure/access-communication.png",
+      "active": true,
+      "category": "access-communication",
+      "name": {
+        "en": "Walkie Talkie",
+        "mr": "वॉकी-टॉकी"
+      },
+      "description": {
+        "en": "Walkie talkie communication product.",
+        "mr": "वॉकी-टॉकी संवाद उत्पादन."
+      },
+      "featured": true
+    },
+    {
+      "_id": "cd0000000000000000000015",
+      "imageUrl": "/assets/brochure/home-audio-cinema-gaming.png",
+      "active": true,
+      "category": "audio-gaming",
+      "name": {
+        "en": "Home Audio & Cinema",
+        "mr": "होम ऑडिओ आणि सिनेमा"
+      },
+      "description": {
+        "en": "Projectors, LED's, audio system and auto recliner chair.",
+        "mr": "प्रोजेक्टर, LED, ऑडिओ सिस्टम आणि ऑटो रिक्लायनर चेअर."
+      },
+      "featured": true
+    },
+    {
+      "_id": "cd0000000000000000000016",
+      "imageUrl": "/assets/brochure/gamining.jpg",
+      "active": true,
+      "category": "audio-gaming",
+      "name": {
+        "en": "Gaming & Graphics Computers",
+        "mr": "गेमिंग आणि ग्राफिक्स कॉम्प्युटर"
+      },
+      "description": {
+        "en": "Gaming and graphics computers.",
+        "mr": "गेमिंग आणि ग्राफिक्स कॉम्प्युटर."
+      },
+      "featured": true
+    },
+    {
+      "_id": "cd0000000000000000000017",
+      "imageUrl": "/assets/brochure/Asset%20Services.png",
+      "active": true,
+      "category": "asset-services",
+      "name": {
+        "en": "Rental Basis Assets",
+        "mr": "भाडेतत्त्वावरील अॅसेट"
+      },
+      "description": {
+        "en": "Assets available on a rental basis.",
+        "mr": "भाडेतत्त्वावर उपलब्ध अॅसेट."
+      },
+      "featured": true
+    },
+    {
+      "_id": "cd0000000000000000000018",
+      "imageUrl": "https://images.pexels.com/photos/31580848/pexels-photo-31580848.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "active": true,
+      "category": "asset-services",
+      "name": {
+        "en": "Annual Maintenance Contract",
+        "mr": "वार्षिक देखभाल करार"
+      },
+      "description": {
+        "en": "Annual maintenance contract service.",
+        "mr": "वार्षिक देखभाल करार सेवा."
+      },
+      "featured": true
+    },
+    {
+      "_id": "cd0000000000000000000019",
+      "imageUrl": "https://images.pexels.com/photos/35812856/pexels-photo-35812856.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "active": true,
+      "category": "asset-services",
+      "name": {
+        "en": "E-Waste Collection",
+        "mr": "ई-कचरा संकलन"
+      },
+      "description": {
+        "en": "E-waste collection service.",
+        "mr": "ई-कचरा संकलन सेवा."
+      },
+      "featured": true
+    }
+  ],
+  "gallery": [
+    {
+      "_id": "ea0000000000000000000001",
+      "imageUrl": "/assets/brochure/Smart%20Home%20Security%20System.png",
+      "active": true,
+      "title": {
+        "en": "Security systems and technology solutions",
+        "mr": "सुरक्षा प्रणाली आणि तंत्रज्ञान समाधान"
+      },
+      "description": {
+        "en": "",
+        "mr": ""
+      },
+      "category": "Brochure"
+    },
+    {
+      "_id": "ea0000000000000000000002",
+      "imageUrl": "/assets/brochure/fire-safety.png",
+      "active": true,
+      "title": {
+        "en": "Fire and safety technology",
+        "mr": "फायर आणि सेफ्टी तंत्रज्ञान"
+      },
+      "description": {
+        "en": "",
+        "mr": ""
+      },
+      "category": "Brochure"
+    },
+    {
+      "_id": "ea0000000000000000000003",
+      "imageUrl": "/assets/brochure/fire%20and%20safety.jpeg",
+      "active": true,
+      "title": {
+        "en": "Fire safety equipment",
+        "mr": "फायर सेफ्टी उपकरणे"
+      },
+      "description": {
+        "en": "Fire safety equipment designed to help protect people and premises.",
+        "mr": "लोक आणि परिसराच्या सुरक्षेसाठी फायर सेफ्टी उपकरणे."
+      },
+      "category": "Brochure"
+    },
+    {
+      "_id": "ea0000000000000000000004",
+      "imageUrl": "/assets/brochure/networking-servers.png",
+      "active": true,
+      "title": {
+        "en": "Networking and servers",
+        "mr": "नेटवर्किंग आणि सर्व्हर्स"
+      },
+      "description": {
+        "en": "",
+        "mr": ""
+      },
+      "category": "Brochure"
+    },
+    {
+      "_id": "ea0000000000000000000005",
+      "imageUrl": "/assets/brochure/License%20Software.jpg",
+      "active": true,
+      "title": {
+        "en": "Licensed software",
+        "mr": "परवाना सॉफ्टवेअर"
+      },
+      "description": {
+        "en": "",
+        "mr": ""
+      },
+      "category": "Brochure"
+    },
+    {
+      "_id": "ea0000000000000000000006",
+      "imageUrl": "/assets/brochure/Smart%20Interactive%20Panel%20.png",
+      "active": true,
+      "title": {
+        "en": "Smart interactive panel",
+        "mr": "स्मार्ट इंटरॅक्टिव्ह पॅनल"
+      },
+      "description": {
+        "en": "",
+        "mr": ""
+      },
+      "category": "Brochure"
+    },
+    {
+      "_id": "ea0000000000000000000007",
+      "imageUrl": "/assets/brochure/Attendance%20System%20.png",
+      "active": true,
+      "title": {
+        "en": "Attendance system",
+        "mr": "अटेंडन्स सिस्टम"
+      },
+      "description": {
+        "en": "",
+        "mr": ""
+      },
+      "category": "Brochure"
+    },
+    {
+      "_id": "ea0000000000000000000008",
+      "imageUrl": "/assets/brochure/face%20and%20biometric%20.png",
+      "active": true,
+      "title": {
+        "en": "Face and biometric attendance system",
+        "mr": "फेस आणि बायोमेट्रिक अटेंडन्स सिस्टम"
+      },
+      "description": {
+        "en": "",
+        "mr": ""
+      },
+      "category": "Brochure"
+    },
+    {
+      "_id": "ea0000000000000000000009",
+      "imageUrl": "/assets/brochure/POS%20billing%20machine%20.png",
+      "active": true,
+      "title": {
+        "en": "POS billing machine",
+        "mr": "POS बिलिंग मशीन"
+      },
+      "description": {
+        "en": "",
+        "mr": ""
+      },
+      "category": "Brochure"
+    },
+    {
+      "_id": "ea0000000000000000000010",
+      "imageUrl": "/assets/brochure/smart%20door%20lock%20.png",
+      "active": true,
+      "title": {
+        "en": "Smart door lock",
+        "mr": "स्मार्ट डोअर लॉक"
+      },
+      "description": {
+        "en": "",
+        "mr": ""
+      },
+      "category": "Brochure"
+    },
+    {
+      "_id": "ea0000000000000000000011",
+      "imageUrl": "/assets/brochure/access-communication.png",
+      "active": true,
+      "title": {
+        "en": "Access and communication products",
+        "mr": "प्रवेश आणि संवाद उत्पादने"
+      },
+      "description": {
+        "en": "",
+        "mr": ""
+      },
+      "category": "Brochure"
+    },
+    {
+      "_id": "ea0000000000000000000012",
+      "imageUrl": "/assets/brochure/home-audio-cinema-gaming.png",
+      "active": true,
+      "title": {
+        "en": "Home audio, cinema and gaming",
+        "mr": "होम ऑडिओ, सिनेमा आणि गेमिंग"
+      },
+      "description": {
+        "en": "",
+        "mr": ""
+      },
+      "category": "Brochure"
+    },
+    {
+      "_id": "ea0000000000000000000013",
+      "imageUrl": "/assets/brochure/gamining.jpg",
+      "active": true,
+      "title": {
+        "en": "Gaming and graphics computers",
+        "mr": "गेमिंग आणि ग्राफिक्स कॉम्प्युटर"
+      },
+      "description": {
+        "en": "",
+        "mr": ""
+      },
+      "category": "Brochure"
+    },
+    {
+      "_id": "ea0000000000000000000014",
+      "imageUrl": "/assets/brochure/Asset%20Services.png",
+      "active": true,
+      "title": {
+        "en": "Asset services",
+        "mr": "अॅसेट सेवा"
+      },
+      "description": {
+        "en": "",
+        "mr": ""
+      },
+      "category": "Brochure"
+    }
+  ]
+}

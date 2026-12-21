@@ -4,5 +4,6 @@ export default function SafeImage({ src, alt = '', className = '', loading = 'la
     event.currentTarget.style.display = 'none'
   }
 
-  return <img className={className} src={src} alt={alt} loading={loading} onError={handleError} />
+  if (!src) return null
+  return <img key={src} className={className} src={src} alt={alt} loading={loading} onError={handleError} />
 }

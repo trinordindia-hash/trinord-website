@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, X } from 'lucide-react'
 import { useLanguage } from '../../hooks/useLanguage'
 import { translations } from '../../translations'
-import { products } from '../../data/products'
+import { useSiteContent } from '../../hooks/useSiteContent'
 import PageHero from '../../components/common/PageHero'
 import ContactCTA from '../../components/common/ContactCTA'
 import WhatsAppButton from '../../components/common/WhatsAppButton'
@@ -12,10 +12,11 @@ export default function Products() {
   useEffect(() => { document.title = 'Products | TRINORD PVT. LTD.' }, [])
   const { language } = useLanguage()
   const t = translations[language]
+  const { products } = useSiteContent()
   const [filter, setFilter] = useState('all')
   const [selected, setSelected] = useState(null)
   const visible = filter === 'all' ? products : products.filter(product => product.category === filter)
-  const categories = useMemo(() => ['all', ...new Set(products.map(product => product.category))], [])
+  const categories = useMemo(() => ['all', ...new Set(products.map(product => product.category))], [products])
   const labels = {
     all: language === 'en' ? 'All' : 'सर्व',
     security: language === 'en' ? 'Security' : 'सुरक्षा',
@@ -45,7 +46,7 @@ export default function Products() {
                 className={`rounded-[3px] border px-[14px] py-[9px] transition ${filter === category ? 'border-[#064675] bg-[#064675] text-white' : 'border-[#dce4ea] bg-white text-[#5f6f7c] hover:border-[#064675]'}`}
                 onClick={() => setFilter(category)}
               >
-                {labels[category]}
+                {labels[category] || category}
               </button>
             ))}
           </div>

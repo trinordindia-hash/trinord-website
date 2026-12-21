@@ -6,9 +6,25 @@ const cors=require('cors')
 const morgan=require('morgan')
 
 const app=express()
-const allowedOrigins=(process.env.CORS_ORIGINS||'http://localhost:5173').split(',').map(v=>v.trim())
+const defaultOrigins=[
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'https://www.trinord.in',
+  'https://trinord.in',
+  'https://trinord-website.onrender.com',
+]
+const allowedOrigins=(process.env.CORS_ORIGINS?.split(',') || defaultOrigins)
+  .map(value=>value.trim().replace(/\/+$/, '')).filter(Boolean)
 app.use(helmet())
-app.use(cors({origin(origin,callback){if(!origin||allowedOrigins.includes(origin)||allowedOrigins.includes('*'))return callback(null,true);callback(new Error('Origin not allowed by CORS'))},credentials:true}))
+app.use(cors({
+  origin(origin,callback){
+    if(!origin||allowedOrigins.includes(origin)||allowedOrigins.includes('*'))return callback(null,true)
+    const error=new Error('Origin not allowed by CORS')
+    error.status=403
+    callback(error)
+  },
+  credentials:true
+}))
 app.use(express.json({limit:'1mb'}))
 app.use(morgan(process.env.NODE_ENV==='production'?'combined':'dev'))
 
@@ -19,9 +35,12 @@ app.use('/api/content',require('./routes/content'))
 app.get('/api/health',(req,res)=>res.json({status:'ok'}))
 app.use((req,res)=>res.status(404).json({message:'API route not found'}))
 app.use((error,req,res,next)=>{
+  if(error.name==='MulterError')return res.status(400).json({message:error.code==='LIMIT_FILE_SIZE'?'Image must be 5 MB or smaller.':'Invalid image upload.'})
+  if(error.name==='CastError')return res.status(400).json({message:'Invalid record ID or value.'})
   if(error.name==='ValidationError')return res.status(400).json({message:error.message})
   if(error.name==='MongoServerError'&&error.code===11000)return res.status(409).json({message:'Duplicate record'})
-  console.error(error)
+  if(error.status===403)console.warn('Forbidden request from origin:',req.get('Origin'))
+  else if(!error.status||error.status>=500)console.error(error)
   res.status(error.status||500).json({message:error.message||'Internal server error'})
 })
 

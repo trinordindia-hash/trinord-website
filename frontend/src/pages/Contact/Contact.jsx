@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Phone, Mail, MapPin } from 'lucide-react'
 import { useLanguage } from '../../hooks/useLanguage'
-import { COMPANY } from '../../utils/constants'
+import { useSiteContent } from '../../hooks/useSiteContent'
 import PageHero from '../../components/common/PageHero'
 import ContactForm from '../../components/contact/ContactForm'
 import WhatsAppButton from '../../components/common/WhatsAppButton'
@@ -9,6 +9,7 @@ import WhatsAppButton from '../../components/common/WhatsAppButton'
 export default function Contact() {
   useEffect(() => { document.title = 'Contact Us | TRINORD PVT. LTD.' }, [])
   const { language } = useLanguage()
+  const { settings: COMPANY } = useSiteContent()
 
   return (
     <>
@@ -24,7 +25,7 @@ export default function Contact() {
             <div className="border-l-4 border-[#f58220] bg-white p-8 shadow-sm">
               <div className="my-[18px] flex gap-3"><MapPin className="shrink-0 text-[#f58220]" /><span>{COMPANY.address}</span></div>
               {COMPANY.phones.map((phone, index) => (
-                <div className="my-[18px] flex gap-3" key={phone}>
+                <div className="my-[18px] flex gap-3" key={phone + index}>
                   <Phone className="shrink-0 text-[#f58220]" />
                   <span className="font-semibold">{index === 0 ? (language === 'en' ? 'Support' : 'सपोर्ट') : (language === 'en' ? 'Business' : 'व्यवसाय')}:</span>
                   <a href={`tel:${COMPANY.phoneLinks[index]}`}>{phone}</a>
@@ -39,7 +40,7 @@ export default function Contact() {
           <ContactForm />
         </div>
         <div className="mx-auto mt-[50px] w-[min(1180px,calc(100%-40px))] max-[640px]:w-[calc(100%-28px)]">
-          <iframe className="h-[360px] w-full border-0 shadow-md" title="Trinord location" src="https://www.google.com/maps?q=Savedi,Ahilyanagar,Maharashtra&output=embed" loading="lazy" />
+          <iframe className="h-[360px] w-full border-0 shadow-md" title="Trinord location" src={'https://www.google.com/maps?q=' + encodeURIComponent(COMPANY.address) + '&output=embed'} loading="lazy" />
         </div>
       </section>
     </>

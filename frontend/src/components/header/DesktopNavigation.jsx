@@ -14,7 +14,7 @@ export default function DesktopNavigation({ open, onNavigate }) {
       {labels.map((label, index) => (
         <a
           key={navigationSections[index]}
-          href={`#${navigationSections[index]}`}
+          href={`/#${navigationSections[index]}`}
           onClick={onNavigate}
           className="inline-flex border-b-2 border-transparent pb-1 text-sm font-bold text-[#435565] transition-colors hover:border-[#f58220] hover:text-[#f58220]"
         >

@@ -1,10 +1,11 @@
 import { Phone, MessageCircle } from 'lucide-react'
 import { useLanguage } from '../../hooks/useLanguage'
-import { COMPANY } from '../../utils/constants'
+import { useSiteContent } from '../../hooks/useSiteContent'
 import WhatsAppButton from './WhatsAppButton'
 
 export default function ContactCTA() {
   const { language } = useLanguage()
+  const { settings: COMPANY } = useSiteContent()
   return (
     <section className="bg-[#064675] py-16 text-white">
       <div className="mx-auto flex w-[min(1180px,calc(100%-40px))] items-center justify-between gap-6 max-[980px]:items-start max-[980px]:flex-col max-[640px]:w-[calc(100%-28px)]">

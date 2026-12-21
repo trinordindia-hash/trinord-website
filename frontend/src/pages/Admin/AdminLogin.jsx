@@ -1,23 +1,21 @@
 import { useState } from 'react'
+import { apiRequest, tokenKey } from '../../services/api'
 
 export default function AdminLogin() {
   const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
 
   async function submit(event) {
     event.preventDefault()
     const data = Object.fromEntries(new FormData(event.currentTarget))
+    setBusy(true)
     try {
-      const response = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      })
-      const body = await response.json()
-      if (!response.ok) throw new Error(body.message || 'Login failed')
-      localStorage.setItem('trinord-admin-token', body.token)
-      window.location.href = '/admin'
+      const body = await apiRequest('/api/auth/login', { method: 'POST', body: data })
+      localStorage.setItem(tokenKey, body.token)
+      window.location.replace('/admin' + window.location.hash)
     } catch (err) {
       setError(err.message)
+      setBusy(false)
     }
   }
 
@@ -31,7 +29,7 @@ export default function AdminLogin() {
         <h1 className="text-[30px] font-bold text-[#064675]">Administrator Login</h1>
         <div className="mb-[14px] grid gap-[7px]"><label className="text-[13px] font-extrabold text-[#064675]">Email</label><input className="w-full rounded-[3px] border border-[#dce4ea] bg-white px-[14px] py-[13px] outline-none focus:border-[#064675]" name="email" type="email" required /></div>
         <div className="mb-[18px] grid gap-[7px]"><label className="text-[13px] font-extrabold text-[#064675]">Password</label><input className="w-full rounded-[3px] border border-[#dce4ea] bg-white px-[14px] py-[13px] outline-none focus:border-[#064675]" name="password" type="password" required /></div>
-        <button className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-sm bg-[#064675] px-5 font-extrabold text-white transition hover:bg-[#09283e]" type="submit">Sign In</button>
+        <button disabled={busy} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-sm bg-[#064675] px-5 font-extrabold text-white transition hover:bg-[#09283e]" type="submit">{busy ? 'Signing in…' : 'Sign In'}</button>
         {error && <p className="mt-[14px] text-[#b42318]">{error}</p>}
       </form>
     </div>

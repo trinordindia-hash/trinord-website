@@ -3,10 +3,10 @@ import { animate, motion, useInView, useMotionValue, useTransform } from 'framer
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useLanguage } from '../../hooks/useLanguage'
 import { translations } from '../../translations'
-import { companyProfile, companyStats } from '../../data/company'
-import { galleryImages } from '../../data/gallery'
-import { products } from '../../data/products'
-import { solutions } from '../../data/solutions'
+import { companyStats } from '../../data/company'
+import { useSiteContent } from '../../hooks/useSiteContent'
+import { localize } from '../../data/siteSettings'
+import WhatsAppButton from '../../components/common/WhatsAppButton'
 import ContactCTA from '../../components/common/ContactCTA'
 import SafeImage from '../../components/common/SafeImage'
 import Contact from '../Contact/Contact'
@@ -44,27 +44,29 @@ function CountUp({ value }) {
 export default function Home() {
   const { language } = useLanguage()
   const t = translations[language]
-  const [activeIndex, setActiveIndex] = useState(0)
-  const activeSlide = galleryImages[activeIndex]
+  const { solutions, products, galleryImages, settings } = useSiteContent()
+  const [slideIndex, setActiveIndex] = useState(0)
+  const activeIndex = slideIndex % (galleryImages.length || 1)
+  const activeSlide = galleryImages[activeIndex] || { en: 'TRINORD PVT. LTD.', mr: 'TRINORD PVT. LTD.' }
   const activeSolution = solutions.find(solution => solution.image === activeSlide.image)
   const activeProduct = products.find(product => product.image === activeSlide.image)
-  const activeSlideDescription = activeSolution?.[language].description
-    ?? activeProduct?.[language].description
-    ?? activeSlide.description[language]
+  const activeSlideDescription = localize(settings.homeContent, language)
+    || activeSlide.description?.[language] || activeSolution?.[language].description
+    || activeProduct?.[language].description || localize(settings.companyIntroduction, language)
 
   useEffect(() => {
     document.title = 'TRINORD PVT. LTD. | Corporate Solutions'
   }, [])
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    if (galleryImages.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
     const timer = window.setInterval(() => {
       setActiveIndex(index => (index + 1) % galleryImages.length)
     }, 5000)
 
     return () => window.clearInterval(timer)
-  }, [activeIndex])
+  }, [activeIndex, galleryImages.length])
 
   function showSlide(index) {
     setActiveIndex((index + galleryImages.length) % galleryImages.length)
@@ -82,7 +84,7 @@ export default function Home() {
           {galleryImages.map((slide, index) => (
             <div
               className={`absolute inset-0 transition-opacity duration-[1400ms] ease-in-out motion-reduce:transition-none ${index === activeIndex ? 'opacity-100' : 'opacity-0'}`}
-              key={slide.image}
+              key={slide.id || slide.image}
               aria-hidden={index !== activeIndex}
               role="group"
               aria-roledescription="slide"
@@ -95,7 +97,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,70,117,0.97)_0%,rgba(6,70,117,0.82)_52%,rgba(6,70,117,0.18)_100%)]" />
         <div className="relative z-10 mx-auto w-[min(1180px,calc(100%-40px))] py-[88px] max-[640px]:w-[calc(100%-28px)]">
           <motion.div
-            key={activeSlide.image}
+            key={activeSlide.id || activeSlide.image}
             className="max-w-[690px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -112,7 +114,7 @@ export default function Home() {
             </div>
           </motion.div>
         </div>
-        <div className="absolute right-6 bottom-[22px] z-20 flex items-center gap-2 max-[640px]:right-[14px] max-[640px]:bottom-[14px] max-[640px]:gap-[5px]">
+        {galleryImages.length > 1 && <div className="absolute right-6 bottom-[22px] z-20 flex items-center gap-2 max-[640px]:right-[14px] max-[640px]:bottom-[14px] max-[640px]:gap-[5px]">
           <button
             className="grid size-[38px] place-items-center rounded-full border border-white/55 bg-[#064675]/60 text-white transition hover:bg-[#f58220] focus-visible:bg-[#f58220] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-white max-[640px]:size-[34px]"
             type="button"
@@ -121,11 +123,11 @@ export default function Home() {
           >
             <ChevronLeft size={20} />
           </button>
-          <div className="flex items-center gap-[5px] max-[640px]:gap-1" role="group" aria-label={t.heroCarouselSlides}>
+          <div className="flex max-w-[58vw] flex-wrap items-center gap-[5px] max-[640px]:gap-1" role="group" aria-label={t.heroCarouselSlides}>
             {galleryImages.map((slide, index) => (
               <button
                 className={`h-[7px] rounded-[10px] transition-[width,background] duration-200 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-white max-[640px]:size-[6px] ${index === activeIndex ? 'w-5 bg-white max-[640px]:w-4' : 'w-[7px] bg-white/60'}`}
-                key={slide.image}
+                key={slide.id || slide.image}
                 type="button"
                 aria-label={`${t.goToSlide} ${index + 1}: ${slide[language]}`}
                 aria-pressed={index === activeIndex}
@@ -141,7 +143,7 @@ export default function Home() {
           >
             <ChevronRight size={20} />
           </button>
-        </div>
+        </div>}
       </section>
 
       <section className="border-t-2 border-[#f58220] bg-[#fff8ef] px-5 pt-4 pb-2 text-center max-[640px]:px-[14px] max-[640px]:pt-[14px]">
@@ -174,8 +176,13 @@ export default function Home() {
           <div>
             <div className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#f58220]">{language === 'en' ? 'Company Profile' : 'कंपनी प्रोफाइल'}</div>
             <h2 className="my-[10px] mb-[18px] text-[clamp(34px,5vw,58px)] leading-[1.05] font-bold tracking-[-0.04em] text-[#064675]">{language === 'en' ? 'Technology and security solutions' : 'तंत्रज्ञान आणि सुरक्षा समाधान'}</h2>
-            <p className="mb-4 max-w-[680px] leading-[1.75] text-[#5d6b78]">{companyProfile[language]}</p>
-            <p className="max-w-[680px] leading-[1.75] text-[#5d6b78]">{language === 'en' ? 'The brochure also presents rental basis assets, annual maintenance contract and e-waste collection.' : 'ब्रोशरमध्ये भाडेतत्त्वावरील अॅसेट, वार्षिक देखभाल करार आणि ई-कचरा संकलन यांचा समावेश आहे.'}</p>
+            <p className="mb-4 max-w-[680px] whitespace-pre-line leading-[1.75] text-[#5d6b78]">{localize(settings.companyIntroduction, language)}</p>
+            {['vision', 'mission'].map(key => localize(settings[key], language) && (
+              <div key={key} className="mt-5 border-l-2 border-[#f58220] pl-4">
+                <h3 className="font-bold text-[#064675]">{key === 'vision' ? (language === 'en' ? 'Vision' : '??????') : (language === 'en' ? 'Mission' : '?????')}</h3>
+                <p className="whitespace-pre-line leading-[1.75] text-[#5d6b78]">{localize(settings[key], language)}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -192,13 +199,14 @@ export default function Home() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                key={area.slug}
+                key={area.slug} id={area.slug}
               >
                 <SafeImage className="h-[180px] w-full bg-[#f5f7fa] object-contain" src={area.image} alt={area[language].title} />
                 <div className="p-[22px]">
                   <h3 className="mb-2 text-xl font-bold text-[#064675]">{area[language].title}</h3>
-                  <p className="text-sm leading-[1.6] text-[#71808e]">{area[language].description}</p>
-                  <a className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-extrabold text-[#f58220]" href="#contact">{t.enquire}<ArrowRight size={15} /></a>
+                  <p className="text-sm leading-[1.6] text-[#71808e]">{area[language].short || area[language].description}</p>
+                  {area[language].short && area[language].description && <details className="mt-2 text-sm text-[#526878]"><summary className="cursor-pointer text-[#064675]">{t.viewDetails}</summary><p>{area[language].description}</p></details>}
+                  <WhatsAppButton className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-extrabold text-[#f58220]" product={area[language].title}>{t.enquire}<ArrowRight size={15} /></WhatsAppButton>
                 </div>
               </motion.article>
             ))}
@@ -210,14 +218,15 @@ export default function Home() {
         <div className="mx-auto w-[min(1180px,calc(100%-40px))] max-[640px]:w-[calc(100%-28px)]">
           <div className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#f58220]">{language === 'en' ? 'Selected Catalogue' : 'निवडक कॅटलॉग'}</div>
           <h2 className="my-[10px] mb-[18px] text-[clamp(34px,5vw,58px)] leading-[1.05] font-bold tracking-[-0.04em] text-[#064675]">{t.featured}</h2>
+          <a href="/products" className="inline-flex items-center gap-2 font-semibold text-[#064675]">{language === 'en' ? 'View all products' : '???? ???????? ???'}<ArrowRight size={16} /></a>
           <div className="mt-[38px] grid grid-cols-4 gap-[18px] max-[980px]:grid-cols-2 max-[640px]:grid-cols-1">
-            {products.map(product => (
+            {products.filter(product => product.featured !== false).map(product => (
               <article className="overflow-hidden border border-[#f0dfcf] border-t-4 border-t-[#f58220] bg-white shadow-sm transition-shadow hover:shadow-lg" key={product.id}>
                 {product.image && <SafeImage className="h-[220px] w-full bg-[#f5f7fa] object-contain" src={product.image} alt={product[language].name} />}
                 <div className="p-5">
                   <h3 className="mb-2.5 font-bold text-[#064675]">{product[language].name}</h3>
                   <p className="mb-3 text-sm leading-[1.6] text-[#71808e]">{product[language].description}</p>
-                  <a className="inline-flex items-center gap-1.5 text-[13px] font-extrabold text-[#f58220]" href="#contact">{t.enquire}<ArrowRight size={15} /></a>
+                  <WhatsAppButton className="inline-flex items-center gap-1.5 text-[13px] font-extrabold text-[#f58220]" product={product[language].name}>{t.enquire}<ArrowRight size={15} /></WhatsAppButton>
                 </div>
               </article>
             ))}
@@ -242,7 +251,7 @@ export default function Home() {
           <h2 className="my-[10px] mb-[18px] text-[clamp(34px,5vw,58px)] leading-[1.05] font-bold tracking-[-0.04em] text-[#064675]">{language === 'en' ? 'From the Brochure' : 'ब्रोशर मधील झलक'}</h2>
           <div className="grid grid-cols-12 auto-rows-[220px] gap-3 max-[640px]:grid-cols-1 max-[640px]:auto-rows-[240px]">
             {galleryImages.map((item, index) => (
-              <div className={`overflow-hidden border border-[#dce7ef] bg-white max-[640px]:col-span-1 ${index === 0 || index === 4 ? 'col-span-7' : index === 1 || index === 5 ? 'col-span-5' : 'col-span-6'}`} key={item.image}>
+              <div className={`overflow-hidden border border-[#dce7ef] bg-white max-[640px]:col-span-1 ${index === 0 || index === 4 ? 'col-span-7' : index === 1 || index === 5 ? 'col-span-5' : 'col-span-6'}`} key={item.id || item.image}>
                 <SafeImage className="h-full w-full object-contain transition duration-[400ms]" src={item.image} alt={item[language]} />
               </div>
             ))}

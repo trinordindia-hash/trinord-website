@@ -1,15 +1,41 @@
-require('dotenv').config()
+const path=require('node:path')
 const mongoose=require('mongoose')
+const isEmail=require('validator/lib/isEmail')
 const Admin=require('./models/Admin')
-const {BusinessArea,Product,GalleryImage,SiteSettings}=require('./models/Content')
 
-async function seed(){
-  if(!process.env.MONGODB_URI||!process.env.ADMIN_EMAIL||!process.env.ADMIN_PASSWORD)throw new Error('MONGODB_URI, ADMIN_EMAIL and ADMIN_PASSWORD are required')
-  await mongoose.connect(process.env.MONGODB_URI)
-  if(!await Admin.findOne({email:process.env.ADMIN_EMAIL.toLowerCase()})){
-    await Admin.create({name:'TRINORD Administrator',email:process.env.ADMIN_EMAIL.toLowerCase(),passwordHash:await Admin.hashPassword(process.env.ADMIN_PASSWORD)})
+async function seedAdmin(env){
+  const uri=env.MONGODB_URI?.trim()
+  const email=env.ADMIN_EMAIL?.trim().toLowerCase()
+  const password=env.ADMIN_PASSWORD
+  if(!uri)throw new Error('MONGODB_URI is required')
+  if(!email||!isEmail(email))throw new Error('ADMIN_EMAIL must be a valid email address')
+  if(!Admin.isValidPassword(password)){
+    throw new Error('ADMIN_PASSWORD must be at least 8 characters and at most 72 bytes')
   }
-  await mongoose.disconnect()
-  console.log('Admin seed complete')
+
+  const passwordHash=await Admin.hashPassword(password)
+  try{
+    await mongoose.connect(uri,{serverSelectionTimeoutMS:10000})
+    await Admin.init()
+    const result=await Admin.updateOne(
+      {email},
+      {$set:{passwordHash},$setOnInsert:{name:'TRINORD Administrator',role:'admin'}},
+      {upsert:true,runValidators:true}
+    )
+    return result.upsertedCount?'Admin created':'Admin password updated'
+  }catch(error){
+    throw new Error(`MongoDB operation failed (${error.name}). Check MONGODB_URI and database access.`)
+  }finally{
+    await mongoose.disconnect()
+  }
 }
-seed().catch(error=>{console.error(error.message);process.exit(1)})
+
+if(require.main===module){
+  require('dotenv').config({path:path.join(__dirname,'..','.env'),quiet:true})
+  seedAdmin(process.env).then(message=>console.log(message)).catch(error=>{
+    console.error('Admin seed failed:',error.message)
+    process.exitCode=1
+  })
+}
+
+module.exports=seedAdmin

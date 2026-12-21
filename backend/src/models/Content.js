@@ -1,24 +1,42 @@
-const mongoose=require('mongoose')
+const mongoose = require('mongoose')
+const { Schema } = mongoose
 
-const localized=new mongoose.Schema({en:{type:String,default:''},mr:{type:String,default:''}},{_id:false})
+const localized = new Schema({
+  en: { type: String, trim: true, default: '', maxLength: 4000 },
+  mr: { type: String, trim: true, default: '', maxLength: 4000 },
+}, { _id: false })
 
-const businessAreaSchema=new mongoose.Schema({
-  name:localized,shortDescription:localized,description:localized,
-  imageUrl:{type:String,default:''},active:{type:Boolean,default:true},slug:{type:String,required:true,unique:true}
-},{timestamps:true})
-const productSchema=new mongoose.Schema({
-  name:localized,description:localized,category:{type:String,required:true},
-  imageUrl:{type:String,default:''},featured:{type:Boolean,default:true},active:{type:Boolean,default:true}
-},{timestamps:true})
-const gallerySchema=new mongoose.Schema({title:localized,category:{type:String,default:'General'},imageUrl:{type:String,required:true},active:{type:Boolean,default:true}},{timestamps:true})
-const settingsSchema=new mongoose.Schema({
-  phones:[{type:String}],email:{type:String,default:''},address:{type:String,default:''},
-  whatsapp:{type:String,default:'917507192292'},homeContent:localized,companyIntroduction:localized,vision:localized,mission:localized
-},{timestamps:true})
+const media = {
+  imageUrl: { type: String, default: '', trim: true, maxLength: 2048 },
+  imageData: { type: Buffer, select: false },
+  imageType: { type: String, select: false },
+  active: { type: Boolean, default: true },
+  deleted: { type: Boolean, default: false },
+}
+const category = { type: String, trim: true, required: true, maxLength: 100 }
+const businessAreaSchema = new Schema({
+  ...media, name: localized, shortDescription: localized, description: localized,
+  slug: { type: String, required: true, unique: true, maxLength: 120, match: /^[a-z0-9]+(-[a-z0-9]+)*$/ },
+}, { timestamps: true })
+const productSchema = new Schema({
+  ...media, name: localized, description: localized, category,
+  featured: { type: Boolean, default: true },
+}, { timestamps: true })
+const gallerySchema = new Schema({
+  ...media, title: localized, category, description: localized,
+}, { timestamps: true })
 
-module.exports={
-  BusinessArea:mongoose.model('BusinessArea',businessAreaSchema),
-  Product:mongoose.model('Product',productSchema),
-  GalleryImage:mongoose.model('GalleryImage',gallerySchema),
-  SiteSettings:mongoose.model('SiteSettings',settingsSchema)
+const settingsSchema = new Schema({
+  phones: { type: [String], default: undefined },
+  email: { type: String, trim: true, maxLength: 254 },
+  address: { type: String, trim: true, maxLength: 600 },
+  whatsapp: String, homeContent: localized, companyIntroduction: localized,
+  vision: localized, mission: localized,
+}, { timestamps: true })
+
+module.exports = {
+  BusinessArea: mongoose.model('BusinessArea', businessAreaSchema),
+  Product: mongoose.model('Product', productSchema),
+  GalleryImage: mongoose.model('GalleryImage', gallerySchema),
+  SiteSettings: mongoose.model('SiteSettings', settingsSchema),
 }

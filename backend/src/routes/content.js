@@ -1,23 +1,170 @@
-const router=require('express').Router()
-const auth=require('../middleware/auth')
-const {BusinessArea,Product,GalleryImage,SiteSettings}=require('../models/Content')
+const router = require('express').Router()
+const mongoose = require('mongoose')
+const multer = require('multer')
+const { randomUUID } = require('node:crypto')
+const isEmail = require('validator/lib/isEmail')
+const auth = require('../middleware/auth')
+const { BusinessArea, Product, GalleryImage, SiteSettings } = require('../models/Content')
+const catalogue = require('../data/catalogue.json')
 
-const crud=(Model)=>({
-  list:async(req,res,next)=>{try{res.json(await Model.find(req.path.includes('/public')?{active:true}:{}).sort({createdAt:-1}))}catch(e){next(e)}},
-  create:async(req,res,next)=>{try{res.status(201).json(await Model.create(req.body))}catch(e){next(e)}},
-  update:async(req,res,next)=>{try{const item=await Model.findByIdAndUpdate(req.params.id,req.body,{new:true,runValidators:true});if(!item)return res.status(404).json({message:'Record not found'});res.json(item)}catch(e){next(e)}},
-  remove:async(req,res,next)=>{try{const item=await Model.findByIdAndDelete(req.params.id);if(!item)return res.status(404).json({message:'Record not found'});res.status(204).end()}catch(e){next(e)}}
-})
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 1, fieldSize: 100000 },
+}).single('image')
 
-for(const [path,Model] of [['business-areas',BusinessArea],['products',Product],['gallery',GalleryImage]]){
-  const methods=crud(Model)
-  router.get(`/public/${path}`,methods.list)
-  router.get(`/${path}`,auth,methods.list)
-  router.post(`/${path}`,auth,methods.create)
-  router.put(`/${path}/:id`,auth,methods.update)
-  router.delete(`/${path}/:id`,auth,methods.remove)
+function check(valid, message, status = 400) {
+  if (!valid) throw Object.assign(new Error(message), { status })
 }
 
-router.get('/public/settings',async(req,res,next)=>{try{res.json(await SiteSettings.findOne().sort({updatedAt:-1})||{})}catch(e){next(e)}})
-router.put('/settings',auth,async(req,res,next)=>{try{let settings=await SiteSettings.findOne();settings=settings?await SiteSettings.findByIdAndUpdate(settings._id,req.body,{new:true,runValidators:true}):await SiteSettings.create(req.body);res.json(settings)}catch(e){next(e)}})
-module.exports=router
+function imageType(buffer) {
+  const magic = buffer.subarray(0, 12).toString('hex')
+  if (magic.startsWith('89504e470d0a1a0a')) return 'image/png'
+  if (magic.startsWith('ffd8ff')) return 'image/jpeg'
+  if (magic.startsWith('52494646') && magic.endsWith('57454250')) return 'image/webp'
+  if (/^47494638(37|39)61/.test(magic)) return 'image/gif'
+  check(false, 'Choose a JPG, PNG, WebP or GIF image.')
+}
+
+function localized(input) {
+  check(input && typeof input.en === 'string' && (input.mr == null || typeof input.mr === 'string'), 'Invalid translation.')
+  return { en: input.en.trim(), mr: input.mr?.trim() || '' }
+}
+
+function readInput(req) {
+  if (!req.is('multipart/form-data')) return req.body
+  try { return JSON.parse(req.body.record) }
+  catch { check(false, 'Invalid record data.') }
+}
+
+const collections = [
+  ['business-areas', BusinessArea, ['name', 'shortDescription', 'description'], ['slug']],
+  ['products', Product, ['name', 'description'], ['category', 'featured']],
+  ['gallery', GalleryImage, ['title', 'description'], ['category']],
+]
+
+for (const [path, Model, translations, fields] of collections) {
+  // Brochure entries keep stable IDs. Store only edits, removals and new items in MongoDB.
+  const originals = new Map(catalogue[path].map(item => [item._id, item]))
+  async function list() {
+    const saved = await Model.find().sort({ createdAt: -1, _id: -1 }).lean()
+    const overrides = new Map(saved.map(item => [String(item._id), item]))
+    return [
+      ...saved.filter(item => !originals.has(String(item._id))),
+      ...catalogue[path].map(item => overrides.get(item._id) || item),
+    ].filter(item => !item.deleted)
+  }
+
+  router.get('/public/' + path, async (req, res) => {
+    res.json((await list()).filter(item => item.active))
+  })
+  router.get('/' + path, auth, async (req, res) => res.json(await list()))
+
+  async function save(req, res) {
+    const { id } = req.params
+    const input = readInput(req)
+    check(input && typeof input === 'object' && !Array.isArray(input), 'Invalid record.')
+    if (id) check(mongoose.isObjectIdOrHexString(id), 'Invalid record ID.')
+    const saved = id && await Model.findById(id)
+    const original = originals.get(id)
+    check(!id || ((saved || original) && !saved?.deleted), 'Record not found.', 404)
+    const item = saved || new Model(original)
+    for (const field of translations) {
+      if (field in input) item[field] = localized(input[field])
+    }
+    for (const field of [...fields, 'active']) {
+      if (!(field in input)) continue
+      if (field === 'active' || field === 'featured') {
+        check(typeof input[field] === 'boolean', 'Invalid visibility.')
+        item[field] = input[field]
+      } else {
+        check(typeof input[field] === 'string' && input[field].trim(), 'Enter a ' + field + '.')
+        item[field] = input[field].trim()
+      }
+    }
+    check(item[translations[0]]?.en, 'An English name or title is required.')
+    if (path === 'business-areas') {
+      check(item.slug && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(item.slug), 'Use lowercase letters, numbers and hyphens for the slug.')
+      check(!(await list()).some(row => row.slug === item.slug && String(row._id) !== id), 'This slug is already in use.', 409)
+    }
+    if (req.file) {
+      item.imageType = imageType(req.file.buffer)
+      item.imageData = req.file.buffer
+      item.imageUrl = '/api/content/media/' + path + '/' + item.id + '?v=' + randomUUID()
+    } else if ('imageUrl' in input && input.imageUrl !== item.imageUrl) {
+      const url = input.imageUrl
+      check(typeof url === 'string' && (!url || /^(https?:\/\/[^/\s]+\/?|\/assets\/)[^\s\\]*$/i.test(url)), 'Enter an image URL or a path starting with /assets/.')
+      item.imageUrl = url
+      item.set('imageType', undefined)
+      item.set('imageData', undefined)
+      item.markModified('imageType')
+      item.markModified('imageData')
+    }
+    if (path === 'gallery') check(item.imageUrl, 'Choose an image for the gallery.')
+    await item.save()
+    const result = item.toObject()
+    delete result.imageData
+    delete result.imageType
+    res.status(id ? 200 : 201).json(result)
+  }
+
+  router.post('/' + path, auth, upload, save)
+  router.put('/' + path + '/:id', auth, upload, save)
+  router.delete('/' + path + '/:id', auth, async (req, res) => {
+    const { id } = req.params
+    check(mongoose.isObjectIdOrHexString(id), 'Invalid record ID.')
+    if (originals.has(id)) {
+      // Keep a marker so removing a brochure item survives reloads.
+      const marker = { active: false, deleted: true }
+      if (path === 'business-areas') marker.slug = 'removed-' + id
+      await Model.updateOne({ _id: id }, { $set: marker, $unset: { imageData: 1, imageType: 1 } }, { upsert: true })
+    } else {
+      check(await Model.findByIdAndDelete(id), 'Record not found.', 404)
+    }
+    res.sendStatus(204)
+  })
+
+  router.get('/media/' + path + '/:id', async (req, res) => {
+    check(mongoose.isObjectIdOrHexString(req.params.id), 'Invalid image ID.')
+    const image = await Model.findById(req.params.id).select('+imageData +imageType')
+    check(image?.imageData && !image.deleted, 'Image not found.', 404)
+    res.set('Cross-Origin-Resource-Policy', 'cross-origin')
+      .set('Cache-Control', 'public, max-age=3600').type(image.imageType).send(image.imageData)
+  })
+}
+
+router.get('/public/settings', async (req, res) => {
+  res.json(await SiteSettings.findOne().sort({ updatedAt: -1 }) || {})
+})
+
+router.put('/settings', auth, async (req, res) => {
+  const changes = {}
+  const input = req.body || {}
+  for (const field of ['homeContent', 'companyIntroduction', 'vision', 'mission']) {
+    if (field in input) changes[field] = localized(input[field])
+  }
+  if ('companyIntroduction' in changes) check(changes.companyIntroduction.en, 'Enter a company introduction.')
+  if ('phones' in input) {
+    check(Array.isArray(input.phones) && input.phones.length >= 1 && input.phones.length <= 10 &&
+      input.phones.every(phone => typeof phone === 'string' && /^[+0-9 ()-]{7,25}$/.test(phone) && phone.replace(/\D/g, '').length >= 7), 'Enter a valid phone number.')
+    changes.phones = input.phones.map(phone => phone.trim())
+  }
+  if ('email' in input) {
+    check(typeof input.email === 'string' && isEmail(input.email.trim()), 'Enter a valid email address.')
+    changes.email = input.email.trim()
+  }
+  if ('whatsapp' in input) {
+    check(typeof input.whatsapp === 'string' && /^\+?[1-9]\d{6,14}$/.test(input.whatsapp), 'Include the country code in the WhatsApp number.')
+    changes.whatsapp = input.whatsapp.replace(/^\+/, '')
+  }
+  if ('address' in input) {
+    check(typeof input.address === 'string' && input.address.trim(), 'Enter a street address.')
+    changes.address = input.address.trim()
+  }
+  check(Object.keys(changes).length, 'No settings supplied.')
+  const current = await SiteSettings.findOne().sort({ updatedAt: -1 }).select('_id')
+  const settings = await SiteSettings.findByIdAndUpdate(current?._id || '000000000000000000000001',
+    { $set: changes }, { upsert: true, returnDocument: 'after', runValidators: true })
+  res.json(settings)
+})
+
+module.exports = router

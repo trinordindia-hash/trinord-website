@@ -1,84 +1,109 @@
-import { useEffect, useState } from 'react'
-import { products } from '../../data/products'
+import { useCallback, useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { ArrowRight, ArrowUpRight, BriefcaseBusiness, CheckCircle2, Images, Inbox, Package, Plus, RefreshCw } from 'lucide-react'
+import AdminLayout from '../../layouts/AdminLayout'
+import { adminRequest, tokenKey } from '../../services/api'
+import { siteSettings } from '../../data/siteSettings'
+import { Alert, Empty, Heading, ImagePreview, Loading } from './shared'
+import Collection from './Collection'
+import Settings from './Settings'
+import Enquiries, { EnquiryList } from './Enquiries'
+
+function Overview({ data, refresh, refreshing }) {
+  const { business, products, gallery, enquiries } = data
+  const stats = [
+    ['business', 'Business areas', business.filter(item => item.active).length, business.length + ' total', BriefcaseBusiness],
+    ['products', 'Featured products', products.filter(item => item.active && item.featured).length, products.length + ' total', Package],
+    ['gallery', 'Gallery images', gallery.filter(item => item.active).length, gallery.length + ' total', Images],
+    ['enquiries', 'Enquiries', enquiries.total, enquiries.unread + ' unread', Inbox],
+  ]
+  return (
+    <>
+      <Heading title="Dashboard" subtitle="Published content and the latest customer enquiries.">
+        <div className="adm-actions">
+          <button className="adm-btn" onClick={refresh} disabled={refreshing}><RefreshCw className={refreshing ? 'adm-spin' : ''} />Refresh</button>
+          <Link className="adm-btn primary" to="/admin#products/new"><Plus />Add product</Link>
+        </div>
+      </Heading>
+      <section className="adm-stats" aria-label="Website overview">
+        {stats.map(([key, label, value, detail, Icon]) => (
+          <Link key={key} className={'adm-card adm-stat ' + key} to={'/admin#' + key}>
+            <div><span className="adm-stat-icon"><Icon /></span>{label}<ArrowUpRight className="adm-stat-arrow" /></div>
+            <strong>{value}</strong><span>{detail}</span>
+          </Link>
+        ))}
+      </section>
+      <section className="adm-card">
+        <div className="adm-card-head"><h2>Recent enquiries</h2><Link className="adm-link" to="/admin#enquiries">View all <ArrowRight /></Link></div>
+        {enquiries.items.length ? <EnquiryList items={enquiries.items} /> : <Empty icon={Inbox} title="No enquiries yet" text="Messages from your website contact form will appear here." />}
+      </section>
+      <section className="adm-card">
+        <div className="adm-card-head"><h2>Gallery preview</h2><Link className="adm-link" to="/admin#gallery">Manage gallery <ArrowRight /></Link></div>
+        <div className="adm-strip">
+          {gallery.filter(image => image.active).slice(0, 5).map(image =>
+            <Link key={image._id} to={'/admin#gallery/' + image._id} title={'Edit ' + image.title.en}>
+              <ImagePreview src={image.imageUrl} alt={image.title.en} />
+            </Link>)}
+          <Link to="/admin#gallery/new" className="adm-add-photo"><Plus />Add image</Link>
+        </div>
+      </section>
+    </>
+  )
+}
 
 export default function AdminDashboard() {
-  const [enquiries, setEnquiries] = useState([])
-  const [loading, setLoading] = useState(true)
+  const { hash } = useLocation()
+  const [section, selected] = hash.slice(1).split('/')
+  const [data, setData] = useState(null)
   const [error, setError] = useState('')
+  const [toast, setToast] = useState('')
+  const [refreshing, setRefreshing] = useState(false)
+  const [version, setVersion] = useState(0)
+  const refresh = useCallback(() => { setRefreshing(true); setError(''); setVersion(v => v + 1) }, [])
 
   useEffect(() => {
+    if (!localStorage.getItem(tokenKey)) return undefined
     const controller = new AbortController()
-    async function loadEnquiries() {
-      try {
-        const token = localStorage.getItem('trinord-admin-token')
-        const response = await fetch('/api/enquiries', {
-          headers: { Authorization: `Bearer ${token}` },
-          signal: controller.signal,
-        })
-        const body = await response.json()
-        if (controller.signal.aborted) return
-        if (!response.ok) throw new Error(body.message || 'Unable to load enquiries')
-        setEnquiries(body)
-        setError('')
-      } catch (err) {
-        if (err.name !== 'AbortError') setError(err.message)
-      } finally {
-        if (!controller.signal.aborted) setLoading(false)
-      }
-    }
-    loadEnquiries()
+    const get = path => adminRequest(path, { signal: controller.signal })
+    Promise.all(['content/business-areas', 'content/products', 'content/gallery', 'content/public/settings', 'enquiries?page=1&limit=5'].map(get))
+      .then(([business, products, gallery, settings, enquiries]) => {
+        if (!controller.signal.aborted) setData({ business, products, gallery, settings: siteSettings(settings), enquiries })
+      })
+      .catch(e => { if (!controller.signal.aborted) setError(e.message) })
+      .finally(() => { if (!controller.signal.aborted) setRefreshing(false) })
     return () => controller.abort()
-  }, [])
+  }, [version])
 
-  if (!localStorage.getItem('trinord-admin-token')) {
-    window.location.replace('/admin/login')
-    return null
+  useEffect(() => {
+    if (!toast) return undefined
+    const timer = setTimeout(() => setToast(''), 3400)
+    return () => clearTimeout(timer)
+  }, [toast])
+
+  function update(key, value, message) {
+    setData(previous => ({ ...previous, [key]: value }))
+    setToast(message)
   }
 
+  let page
+  if (data) {
+    if (['business', 'gallery', 'products'].includes(section)) {
+      page = <Collection key={section} type={section} selected={selected} items={data[section]} business={data.business}
+        onChange={(items, message) => update(section, items, message)} />
+    } else if (['settings', 'company'].includes(section)) {
+      page = <Settings key={section} company={section === 'company'} settings={data.settings}
+        onSave={saved => update('settings', siteSettings(saved), 'Changes saved to the website.')} />
+    } else if (section === 'enquiries') {
+      page = <Enquiries selected={selected} onChange={message => { setToast(message); refresh() }} />
+    } else {
+      page = <Overview data={data} refresh={refresh} refreshing={refreshing} />
+    }
+  }
   return (
-    <div className="grid min-h-screen grid-cols-[240px_1fr] bg-[#f4f6f8] max-[980px]:grid-cols-1">
-      <aside className="bg-[#064675] px-5 py-7 text-white max-[980px]:hidden">
-        <div className="mb-7 flex items-center gap-2 text-[27px] font-black tracking-[-0.04em] text-white">
-          <img className="size-[42px] shrink-0 rounded-full object-cover" src="/assets/trinord-logo.png" alt="" />
-          <span className="text-[#f58220]">TRINORD</span>
-        </div>
-        <a className="block px-2.5 py-3 text-[#dbe7ef]" href="/admin">Dashboard</a>
-        <a className="block px-2.5 py-3 text-[#dbe7ef]" href="/admin#company">Company Content</a>
-        <a className="block px-2.5 py-3 text-[#dbe7ef]" href="/admin#business">Business Areas</a>
-        <a className="block px-2.5 py-3 text-[#dbe7ef]" href="/admin#products">Featured Products</a>
-        <a className="block px-2.5 py-3 text-[#dbe7ef]" href="/admin#gallery">Gallery</a>
-        <a className="block px-2.5 py-3 text-[#dbe7ef]" href="/admin#settings">Contact Settings</a>
-        <a className="block px-2.5 py-3 text-[#dbe7ef]" href="/admin#enquiries">Enquiries</a>
-      </aside>
-      <main className="p-9 max-[640px]:px-[14px] max-[640px]:py-5">
-        <h1 className="mt-0 font-bold text-[#064675]">Admin Dashboard</h1>
-        <div className="grid grid-cols-3 gap-[18px] max-[640px]:grid-cols-1">
-          <div className="border border-[#e5eaf0] bg-white p-6"><strong className="block text-[34px] text-[#064675]">{products.length}</strong><span>Featured Products</span></div>
-          <div className="border border-[#e5eaf0] bg-white p-6"><strong className="block text-[34px] text-[#064675]">13</strong><span>Gallery Images</span></div>
-          <div className="border border-[#e5eaf0] bg-white p-6"><strong className="block text-[34px] text-[#064675]">{enquiries.length}</strong><span>Enquiries</span></div>
-        </div>
-        <h2 id="enquiries" className="mt-9 font-bold text-[#064675]">Recent Enquiries</h2>
-        {loading ? <p role="status">Loading enquiries…</p> : error ? (
-          <p className="text-[#b42318]" role="alert">{error}</p>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse bg-white">
-              <thead><tr><th className="border-b border-[#edf1f4] p-3 text-left">Name</th><th className="border-b border-[#edf1f4] p-3 text-left">Phone</th><th className="border-b border-[#edf1f4] p-3 text-left">Subject</th><th className="border-b border-[#edf1f4] p-3 text-left">Date</th><th className="border-b border-[#edf1f4] p-3 text-left">Status</th></tr></thead>
-              <tbody>
-                {enquiries.map((enquiry, index) => (
-                  <tr key={enquiry._id || index}>
-                    <td className="border-b border-[#edf1f4] p-3">{enquiry.name}</td>
-                    <td className="border-b border-[#edf1f4] p-3">{enquiry.phone}</td>
-                    <td className="border-b border-[#edf1f4] p-3">{enquiry.subject}</td>
-                    <td className="border-b border-[#edf1f4] p-3">{enquiry.createdAt ? new Date(enquiry.createdAt).toLocaleDateString() : '-'}</td>
-                    <td className="border-b border-[#edf1f4] p-3">{enquiry.isRead ? 'Read' : 'Unread'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </main>
-    </div>
+    <AdminLayout unread={data?.enquiries.unread}>
+      {error && <Alert>{error} <button className="adm-link" onClick={refresh}>Try again</button></Alert>}
+      {page || (!error && <Loading />)}
+      {toast && <div className="adm-toast" role="status"><CheckCircle2 size={19} />{toast}</div>}
+    </AdminLayout>
   )
 }
