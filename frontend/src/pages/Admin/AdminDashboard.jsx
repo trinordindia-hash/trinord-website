@@ -7,6 +7,7 @@ import { siteSettings } from '../../data/siteSettings'
 import { Alert, Empty, Heading, ImagePreview, Loading } from './shared'
 import Collection from './Collection'
 import Settings from './Settings'
+import HeroBanners from './HeroBanners'
 import Enquiries, { EnquiryList } from './Enquiries'
 
 function Overview({ data, refresh, refreshing }) {
@@ -90,6 +91,8 @@ export default function AdminDashboard() {
     if (['business', 'gallery', 'products'].includes(section)) {
       page = <Collection key={section} type={section} selected={selected} items={data[section]} business={data.business}
         onChange={(items, message) => update(section, items, message)} />
+    } else if (section === 'banners') {
+      page = <HeroBanners selected={selected} gallery={data.gallery} notify={setToast} />
     } else if (['settings', 'company'].includes(section)) {
       page = <Settings key={section} company={section === 'company'} settings={data.settings}
         onSave={saved => update('settings', siteSettings(saved), 'Changes saved to the website.')} />

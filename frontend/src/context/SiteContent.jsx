@@ -20,24 +20,46 @@ function mapSlide(row) {
   }
 }
 
+async function loadBanners(signal) {
+  const rows = await apiRequest('/api/content/public/hero-banners', { signal })
+  return rows.map(row => ({ ...row, ...mapSlide(row) }))
+}
+
 export function SiteContentProvider({ children }) {
   const [content, setContent] = useState(null)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     let controller
+    let timer
+    // Refresh just the promotion list while a visitor leaves the homepage open.
+    function scheduleRefresh(banners, signal) {
+      const ends = banners.filter(row => row.endsAt).map(row => Date.parse(row.endsAt) - Date.now())
+      const delay = Math.max(1000, Math.min(60000, ...ends))
+      timer = setTimeout(async () => {
+        if (document.hidden || signal.aborted) return
+        const current = await loadBanners(signal).catch(() => banners.filter(row => !row.endsAt || Date.parse(row.endsAt) > Date.now()))
+        if (signal.aborted) return
+        setContent(previous => ({ ...previous, banners: current }))
+        scheduleRefresh(current, signal)
+      }, delay)
+    }
     async function load() {
       controller?.abort()
+      clearTimeout(timer)
       controller = new AbortController()
       const { signal } = controller
       try {
-        const [areas, items, photos, saved] = await Promise.all(
-          ['business-areas', 'products', 'gallery', 'settings'].map(key => apiRequest('/api/content/public/' + key, { signal })))
+        const [areas, items, photos, saved, banners] = await Promise.all([
+          ...['business-areas', 'products', 'gallery', 'settings'].map(key => apiRequest('/api/content/public/' + key, { signal })),
+          loadBanners(signal).catch(() => []),
+        ])
         if (signal.aborted) return
         setContent({
           solutions: areas.map(mapItem), products: items.map(mapItem),
-          galleryImages: photos.map(mapSlide), settings: siteSettings(saved),
+          galleryImages: photos.map(mapSlide), settings: siteSettings(saved), banners,
         })
+        scheduleRefresh(banners, signal)
       } catch {
         // Never bring deleted brochure entries back when a request fails.
         if (!signal.aborted) setFailed(true)
@@ -46,7 +68,7 @@ export function SiteContentProvider({ children }) {
     function onVisible() { if (!document.hidden) load() }
     load()
     document.addEventListener('visibilitychange', onVisible)
-    return () => { controller.abort(); document.removeEventListener('visibilitychange', onVisible) }
+    return () => { controller.abort(); clearTimeout(timer); document.removeEventListener('visibilitychange', onVisible) }
   }, [attempt])
   if (!content && failed) return (
     <main className="grid min-h-screen place-content-center justify-items-center gap-4 p-6 text-center">

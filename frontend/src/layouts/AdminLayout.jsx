@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import {
   ArrowUpRight, Bell, BriefcaseBusiness, ChevronRight, FileText, GalleryHorizontalEnd,
-  Inbox, LayoutDashboard, LogOut, Menu, Package, PanelLeft, Phone, X,
+  Inbox, LayoutDashboard, LogOut, Megaphone, Menu, Package, PanelLeft, Phone, X,
 } from 'lucide-react'
 import { tokenKey } from '../services/api'
 import '../styles/admin.css'
@@ -10,6 +10,7 @@ import '../styles/admin.css'
 const navigation = [
   ['', 'Dashboard', LayoutDashboard],
   ['company', 'Company Content', FileText, 'Website'],
+  ['banners', 'Hero Banners', Megaphone],
   ['business', 'Business Areas', BriefcaseBusiness],
   ['products', 'Featured Products', Package],
   ['gallery', 'Gallery', GalleryHorizontalEnd],

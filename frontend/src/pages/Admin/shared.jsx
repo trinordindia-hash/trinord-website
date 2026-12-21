@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { AlertCircle, ArrowUpRight, Check, ImageIcon, LoaderCircle, Search, Trash2, X } from 'lucide-react'
+import { AlertCircle, ArrowUpRight, Check, ImageIcon, LoaderCircle, Search, Trash2, Upload, X } from 'lucide-react'
 import { mediaUrl } from '../../services/api'
 
 export function Loading() {
@@ -31,6 +31,35 @@ export function ImagePreview({ src, alt = '' }) {
   return src && failed !== src
     ? <img src={mediaUrl(src)} alt={alt} loading="lazy" onError={() => setFailed(src)} />
     : <span className="adm-missing" title={src ? 'Image unavailable' : 'No image'}><ImageIcon size={24} /></span>
+}
+
+export function ImageField({ value, onChange, file, setFile, required }) {
+  const [error, setError] = useState('')
+  useEffect(() => () => { if (file) URL.revokeObjectURL(file.preview) }, [file])
+  function choose(e) {
+    const selected = e.target.files[0]
+    e.target.value = ''
+    if (!selected) return
+    if (selected.size > 5 * 1024 * 1024) return setError('Choose an image of 5 MB or less.')
+    setFile({ data: selected, preview: URL.createObjectURL(selected) })
+    setError('')
+  }
+  const uploaded = value?.startsWith('/api/content/media/')
+  return (
+    <div className="adm-media">
+      <div className="adm-thumb"><ImagePreview src={file ? file.preview : value} /></div>
+      <div>
+        <div className="adm-actions">
+          <label className="adm-btn adm-upload"><Upload />{value || file ? 'Replace image' : 'Upload image'}{required && ' *'}
+            <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={choose} /></label>
+          {(file || value) && <button type="button" className="adm-icon" title="Remove image" aria-label="Remove image" onClick={() => { setFile(null); onChange(''); setError('') }}><X /></button>}
+        </div>
+        <p className="adm-hint">{file?.data.name || 'JPG, PNG, WebP or GIF up to 5 MB'}</p>
+        {!file && !uploaded && <input className="adm-input" placeholder="Or paste an image URL" aria-label="Image URL" value={value || ''} onChange={e => onChange(e.target.value.trim())} required={required} />}
+        <Alert>{error}</Alert>
+      </div>
+    </div>
+  )
 }
 
 export function Modal({ title, children, onClose, busy, small = false }) {

@@ -25,6 +25,16 @@ const productSchema = new Schema({
 const gallerySchema = new Schema({
   ...media, title: localized, category, description: localized,
 }, { timestamps: true })
+const heroBannerSchema = new Schema({
+  ...media,
+  title: localized, description: localized, buttonLabel: localized,
+  kind: { type: String, enum: ['advertisement', 'offer'], default: 'advertisement' },
+  layout: { type: String, enum: ['overlay', 'image'], default: 'overlay' },
+  linkUrl: { type: String, trim: true, default: '', maxLength: 2048 },
+  position: { type: Number, min: 1, max: 9999, default: 1 },
+  startsAt: { type: Date, default: null },
+  endsAt: { type: Date, default: null },
+}, { timestamps: true })
 
 const settingsSchema = new Schema({
   phones: { type: [String], default: undefined },
@@ -38,5 +48,6 @@ module.exports = {
   BusinessArea: mongoose.model('BusinessArea', businessAreaSchema),
   Product: mongoose.model('Product', productSchema),
   GalleryImage: mongoose.model('GalleryImage', gallerySchema),
+  HeroBanner: mongoose.model('HeroBanner', heroBannerSchema),
   SiteSettings: mongoose.model('SiteSettings', settingsSchema),
 }

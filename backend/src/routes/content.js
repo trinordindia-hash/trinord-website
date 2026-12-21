@@ -4,7 +4,7 @@ const multer = require('multer')
 const { randomUUID } = require('node:crypto')
 const isEmail = require('validator/lib/isEmail')
 const auth = require('../middleware/auth')
-const { BusinessArea, Product, GalleryImage, SiteSettings } = require('../models/Content')
+const { BusinessArea, Product, GalleryImage, HeroBanner, SiteSettings } = require('../models/Content')
 const catalogue = require('../data/catalogue.json')
 
 const upload = multer({
@@ -36,26 +36,66 @@ function readInput(req) {
   catch { check(false, 'Invalid record data.') }
 }
 
+function applyBannerFields(item, input) {
+  if ('linkUrl' in input) {
+    check(typeof input.linkUrl === 'string', 'Invalid banner link.')
+    const link = input.linkUrl.trim()
+    if (link) {
+      const local = /^\/(?!\/)|^#[\w-]+$/.test(link)
+      const external = /^https?:\/\//i.test(link) && URL.canParse(link)
+      check((local || external) && !/[\\\s\u0000-\u001f]/.test(link), 'Use a website path, a section like #contact, or an HTTP or HTTPS link.')
+    }
+    item.linkUrl = link
+  }
+  if ('position' in input) {
+    check(Number.isInteger(input.position) && input.position >= 1 && input.position <= 9999, 'Display order must be a whole number from 1 to 9999.')
+    item.position = input.position
+  }
+  for (const field of ['startsAt', 'endsAt']) {
+    if (!(field in input)) continue
+    const value = input[field]
+    check(value === null || (typeof value === 'string' && Number.isFinite(Date.parse(value))), 'Invalid banner date.')
+    item[field] = value
+  }
+  check(!item.startsAt || !item.endsAt || item.startsAt < item.endsAt, 'End time must be later than start time.')
+  for (const [key, limit] of [['title', 120], ['description', 400], ['buttonLabel', 40]]) {
+    check(['en', 'mr'].every(lang => (item[key]?.[lang]?.length || 0) <= limit), 'Banner text is too long.')
+  }
+}
+
 const collections = [
   ['business-areas', BusinessArea, ['name', 'shortDescription', 'description'], ['slug']],
   ['products', Product, ['name', 'description'], ['category', 'featured']],
   ['gallery', GalleryImage, ['title', 'description'], ['category']],
+  ['hero-banners', HeroBanner, ['title', 'description', 'buttonLabel'], ['kind', 'layout']],
 ]
 
 for (const [path, Model, translations, fields] of collections) {
   // Brochure entries keep stable IDs. Store only edits, removals and new items in MongoDB.
-  const originals = new Map(catalogue[path].map(item => [item._id, item]))
-  async function list() {
+  const defaults = catalogue[path] || []
+  const originals = new Map(defaults.map(item => [item._id, item]))
+  async function list(publicOnly = false) {
+    if (Model === HeroBanner) {
+      const now = new Date()
+      const filter = publicOnly ? {
+        active: true,
+        $and: [
+          { $or: [{ startsAt: null }, { startsAt: { $lte: now } }] },
+          { $or: [{ endsAt: null }, { endsAt: { $gt: now } }] },
+        ],
+      } : {}
+      return Model.find(filter).sort({ position: 1, createdAt: -1, _id: -1 }).lean()
+    }
     const saved = await Model.find().sort({ createdAt: -1, _id: -1 }).lean()
     const overrides = new Map(saved.map(item => [String(item._id), item]))
     return [
       ...saved.filter(item => !originals.has(String(item._id))),
-      ...catalogue[path].map(item => overrides.get(item._id) || item),
-    ].filter(item => !item.deleted)
+      ...defaults.map(item => overrides.get(item._id) || item),
+    ].filter(item => !item.deleted && (!publicOnly || item.active))
   }
 
   router.get('/public/' + path, async (req, res) => {
-    res.json((await list()).filter(item => item.active))
+    res.json(await list(true))
   })
   router.get('/' + path, auth, async (req, res) => res.json(await list()))
 
@@ -82,6 +122,7 @@ for (const [path, Model, translations, fields] of collections) {
       }
     }
     check(item[translations[0]]?.en, 'An English name or title is required.')
+    if (Model === HeroBanner) applyBannerFields(item, input)
     if (path === 'business-areas') {
       check(item.slug && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(item.slug), 'Use lowercase letters, numbers and hyphens for the slug.')
       check(!(await list()).some(row => row.slug === item.slug && String(row._id) !== id), 'This slug is already in use.', 409)
@@ -100,6 +141,7 @@ for (const [path, Model, translations, fields] of collections) {
       item.markModified('imageData')
     }
     if (path === 'gallery') check(item.imageUrl, 'Choose an image for the gallery.')
+    if (Model === HeroBanner) check(item.imageUrl, 'Choose an image for the banner.')
     await item.save()
     const result = item.toObject()
     delete result.imageData

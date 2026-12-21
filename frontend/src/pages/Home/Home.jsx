@@ -7,6 +7,7 @@ import { companyStats } from '../../data/company'
 import { useSiteContent } from '../../hooks/useSiteContent'
 import { localize } from '../../data/siteSettings'
 import WhatsAppButton from '../../components/common/WhatsAppButton'
+import HeroBanner from '../../components/common/HeroBanner'
 import ContactCTA from '../../components/common/ContactCTA'
 import SafeImage from '../../components/common/SafeImage'
 import Contact from '../Contact/Contact'
@@ -44,10 +45,11 @@ function CountUp({ value }) {
 export default function Home() {
   const { language } = useLanguage()
   const t = translations[language]
-  const { solutions, products, galleryImages, settings } = useSiteContent()
+  const { solutions, products, galleryImages, settings, banners } = useSiteContent()
+  const slides = banners.length ? banners : galleryImages
   const [slideIndex, setActiveIndex] = useState(0)
-  const activeIndex = slideIndex % (galleryImages.length || 1)
-  const activeSlide = galleryImages[activeIndex] || { en: 'TRINORD PVT. LTD.', mr: 'TRINORD PVT. LTD.' }
+  const activeIndex = slideIndex % (slides.length || 1)
+  const activeSlide = slides[activeIndex] || { en: 'TRINORD PVT. LTD.', mr: 'TRINORD PVT. LTD.' }
   const activeSolution = solutions.find(solution => solution.image === activeSlide.image)
   const activeProduct = products.find(product => product.image === activeSlide.image)
   const activeSlideDescription = localize(settings.homeContent, language)
@@ -59,62 +61,70 @@ export default function Home() {
   }, [])
 
   useEffect(() => {
-    if (galleryImages.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    if (slides.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
     const timer = window.setInterval(() => {
-      setActiveIndex(index => (index + 1) % galleryImages.length)
+      setActiveIndex(index => (index + 1) % slides.length)
     }, 5000)
 
     return () => window.clearInterval(timer)
-  }, [activeIndex, galleryImages.length])
+  }, [activeIndex, slides.length])
 
   function showSlide(index) {
-    setActiveIndex((index + galleryImages.length) % galleryImages.length)
+    setActiveIndex((index + slides.length) % slides.length)
   }
 
   return (
     <>
       <section
         id="home"
-        className="scroll-mt-[82px] relative flex min-h-[640px] items-center overflow-hidden bg-[#064675] text-white max-[640px]:scroll-mt-[72px] max-[640px]:min-h-[600px]"
+        className={banners.length
+          ? "relative scroll-mt-[82px] bg-[#09283e] text-white max-[640px]:scroll-mt-[72px]"
+          : "scroll-mt-[82px] relative flex min-h-[640px] items-center overflow-hidden bg-[#064675] text-white max-[640px]:scroll-mt-[72px] max-[640px]:min-h-[600px]"}
         aria-label={t.heroCarousel}
         aria-roledescription="carousel"
       >
-        <div className="absolute inset-0" aria-live="off">
-          {galleryImages.map((slide, index) => (
-            <div
-              className={`absolute inset-0 transition-opacity duration-[1400ms] ease-in-out motion-reduce:transition-none ${index === activeIndex ? 'opacity-100' : 'opacity-0'}`}
-              key={slide.id || slide.image}
-              aria-hidden={index !== activeIndex}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${index + 1} / ${galleryImages.length}`}
+        {banners.length ? (
+          <HeroBanner key={activeSlide.id} banner={activeSlide} language={language} />
+        ) : <>
+          <div className="absolute inset-0" aria-live="off">
+            {slides.map((slide, index) => (
+              <div
+                className={`absolute inset-0 transition-opacity duration-[1400ms] ease-in-out motion-reduce:transition-none ${index === activeIndex ? 'opacity-100' : 'opacity-0'}`}
+                key={slide.id}
+                aria-hidden={index !== activeIndex}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} / ${slides.length}`}
+              >
+                <img className="h-full w-full object-cover object-center" src={slide.image} alt={index === activeIndex ? slide[language] : ''} />
+              </div>
+            ))}
+          </div>
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,70,117,0.97)_0%,rgba(6,70,117,0.82)_52%,rgba(6,70,117,0.18)_100%)]" />
+          <div className="relative z-10 mx-auto w-[min(1180px,calc(100%-40px))] py-[88px] max-[640px]:w-[calc(100%-28px)]">
+            <motion.div
+              key={activeSlide.id || activeSlide.image}
+              className="max-w-[690px]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.7, ease: 'easeInOut' }}
             >
-              <img className="h-full w-full object-cover object-center" src={slide.image} alt={index === activeIndex ? slide[language] : ''} />
-            </div>
-          ))}
-        </div>
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,70,117,0.97)_0%,rgba(6,70,117,0.82)_52%,rgba(6,70,117,0.18)_100%)]" />
-        <div className="relative z-10 mx-auto w-[min(1180px,calc(100%-40px))] py-[88px] max-[640px]:w-[calc(100%-28px)]">
-          <motion.div
-            key={activeSlide.id || activeSlide.image}
-            className="max-w-[690px]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, ease: 'easeInOut' }}
-          >
-            <div className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#f58220]">TRINORD PVT. LTD.</div>
-            <h1 className="my-[14px] mb-[22px] max-w-[650px] text-[clamp(48px,7vw,78px)] leading-[0.98] font-bold tracking-[-0.055em]">{activeSlide[language]}</h1>
-            <p className="max-w-[610px] text-[clamp(17px,2vw,21px)] leading-[1.65] text-[#edf4f8]">{activeSlideDescription}</p>
-            <div className="mt-8 flex gap-3 max-[640px]:flex-col max-[640px]:items-stretch">
-              <a className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-[#f58220] px-5 font-extrabold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#dd7316]" href="#business">
-                {t.explore}<ArrowRight size={18} />
-              </a>
-              <a className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-white/70 px-5 font-extrabold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-white/10" href="#contact">{t.contact}</a>
-            </div>
-          </motion.div>
-        </div>
-        {galleryImages.length > 1 && <div className="absolute right-6 bottom-[22px] z-20 flex items-center gap-2 max-[640px]:right-[14px] max-[640px]:bottom-[14px] max-[640px]:gap-[5px]">
+              <div className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#f58220]">TRINORD PVT. LTD.</div>
+              <h1 className="my-[14px] mb-[22px] max-w-[650px] text-[clamp(48px,7vw,78px)] leading-[0.98] font-bold tracking-[-0.055em]">{activeSlide[language]}</h1>
+              <p className="max-w-[610px] text-[clamp(17px,2vw,21px)] leading-[1.65] text-[#edf4f8]">{activeSlideDescription}</p>
+              <div className="mt-8 flex gap-3 max-[640px]:flex-col max-[640px]:items-stretch">
+                <a className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-[#f58220] px-5 font-extrabold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#dd7316]" href="#business">
+                  {t.explore}<ArrowRight size={18} />
+                </a>
+                <a className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-white/70 px-5 font-extrabold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-white/10" href="#contact">{t.contact}</a>
+              </div>
+            </motion.div>
+          </div>
+        </>}
+        {slides.length > 1 && <div className={activeSlide.layout === 'image'
+          ? "flex items-center justify-center gap-2 py-2"
+          : "absolute right-6 bottom-[22px] z-20 flex items-center gap-2 max-[640px]:right-[14px] max-[640px]:bottom-[14px] max-[640px]:gap-[5px]"}>
           <button
             className="grid size-[38px] place-items-center rounded-full border border-white/55 bg-[#064675]/60 text-white transition hover:bg-[#f58220] focus-visible:bg-[#f58220] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-white max-[640px]:size-[34px]"
             type="button"
@@ -124,10 +134,10 @@ export default function Home() {
             <ChevronLeft size={20} />
           </button>
           <div className="flex max-w-[58vw] flex-wrap items-center gap-[5px] max-[640px]:gap-1" role="group" aria-label={t.heroCarouselSlides}>
-            {galleryImages.map((slide, index) => (
+            {slides.map((slide, index) => (
               <button
                 className={`h-[7px] rounded-[10px] transition-[width,background] duration-200 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-white max-[640px]:size-[6px] ${index === activeIndex ? 'w-5 bg-white max-[640px]:w-4' : 'w-[7px] bg-white/60'}`}
-                key={slide.id || slide.image}
+                key={slide.id}
                 type="button"
                 aria-label={`${t.goToSlide} ${index + 1}: ${slide[language]}`}
                 aria-pressed={index === activeIndex}

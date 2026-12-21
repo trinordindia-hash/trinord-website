@@ -15,8 +15,13 @@ The API reads the original catalogue from `backend/src/data/catalogue.json` and 
 
 - **Business Areas** controls the service cards and their descriptions.
 - **Featured Products** controls the public catalogue at `/products`. Only published products marked as featured appear on the homepage.
-- **Gallery** supplies both the homepage slideshow and the gallery grid. The homepage message, if set, overrides individual captions.
+- **Hero Banners** manages advertisements and offers at the top of the homepage. Open `/admin#banners` and select **Add banner**. Use **Image only** for finished artwork or **Photo with text** for a bilingual headline and optional button. A link such as `/products`, `#contact` or a full HTTPS address makes the artwork or button clickable.
+- **Gallery** supplies the gallery grid and the default slideshow when no banner is live. The company homepage message applies only to this default slideshow.
 - **Enquiries** supports search, filtering, read status, phone and email links, and permanent deletion after confirmation.
+
+### Schedule a promotion
+
+Check **Published** to enable the banner. Leave the times blank to show it immediately without an end date. The editor uses the device's local time zone. Published banners appear in ascending display order, with newer banners first when tied. The public API excludes hidden, future and expired banners. Open pages refresh the promotion list every minute and when the tab becomes visible.
 
 ## Create or update an admin
 

@@ -1,46 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Eye, EyeOff, ImagePlus, Pencil, Plus, Star, Trash2, Upload, X } from 'lucide-react'
+import { Eye, EyeOff, ImagePlus, Pencil, Plus, Star, Trash2 } from 'lucide-react'
 import { adminRequest } from '../../services/api'
-import { Alert, ConfirmDelete, Empty, Heading, ImagePreview, Modal, SaveButton, SearchBox, TranslatedFields } from './shared'
+import { Alert, ConfirmDelete, Empty, Heading, ImageField, ImagePreview, Modal, SaveButton, SearchBox, TranslatedFields } from './shared'
 
 const config = {
   business: { path: 'business-areas', title: 'Business Areas', noun: 'business area', subtitle: 'Manage the services shown in Our Business Areas.' },
   products: { path: 'products', title: 'Featured Products', noun: 'product', subtitle: 'Publish products and choose which ones appear on the homepage.' },
-  gallery: { path: 'gallery', title: 'Gallery', noun: 'image', subtitle: 'Published images appear in the homepage slideshow and gallery.' },
+  gallery: { path: 'gallery', title: 'Gallery', noun: 'image', subtitle: 'These images fill the gallery and the homepage slideshow when no hero banner is live.' },
 }
 const blankText = { en: '', mr: '' }
 const slugify = text => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 function titleOf(item) { return item.name?.en || item.title?.en || 'Untitled' }
-
-function ImageField({ value, onChange, file, setFile, required }) {
-  const [error, setError] = useState('')
-  useEffect(() => () => { if (file) URL.revokeObjectURL(file.preview) }, [file])
-  function choose(e) {
-    const selected = e.target.files[0]
-    e.target.value = ''
-    if (!selected) return
-    if (selected.size > 5 * 1024 * 1024) return setError('Choose an image of 5 MB or less.')
-    setFile({ data: selected, preview: URL.createObjectURL(selected) })
-    setError('')
-  }
-  const uploaded = value?.startsWith('/api/content/media/')
-  return (
-    <div className="adm-media">
-      <div className="adm-thumb"><ImagePreview src={file ? file.preview : value} /></div>
-      <div>
-        <div className="adm-actions">
-          <label className="adm-btn adm-upload"><Upload />{value || file ? 'Replace image' : 'Upload image'}{required && ' *'}
-            <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={choose} /></label>
-          {(file || value) && <button type="button" className="adm-icon" title="Remove image" aria-label="Remove image" onClick={() => { setFile(null); onChange(''); setError('') }}><X /></button>}
-        </div>
-        <p className="adm-hint">{file?.data.name || 'JPG, PNG, WebP or GIF up to 5 MB'}</p>
-        {!file && !uploaded && <input className="adm-input" placeholder="Or paste an image URL" aria-label="Image URL" value={value || ''} onChange={e => onChange(e.target.value.trim())} required={required} />}
-        <Alert>{error}</Alert>
-      </div>
-    </div>
-  )
-}
 
 function Editor({ type, item, categories, close, onSave }) {
   const { path, noun } = config[type]

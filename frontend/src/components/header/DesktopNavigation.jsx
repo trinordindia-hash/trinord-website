@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useLanguage } from '../../hooks/useLanguage'
 import { translations } from '../../translations'
 import { navigationSections } from '../../data/navigation'
@@ -12,14 +13,14 @@ export default function DesktopNavigation({ open, onNavigate }) {
       aria-label="Primary navigation"
     >
       {labels.map((label, index) => (
-        <a
+        <Link
           key={navigationSections[index]}
-          href={`/#${navigationSections[index]}`}
+          to={`/#${navigationSections[index]}`}
           onClick={onNavigate}
           className="inline-flex border-b-2 border-transparent pb-1 text-sm font-bold text-[#435565] transition-colors hover:border-[#f58220] hover:text-[#f58220]"
         >
           {label}
-        </a>
+        </Link>
       ))}
       <LanguageSwitcher />
     </nav>

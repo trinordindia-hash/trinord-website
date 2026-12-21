@@ -168,6 +168,33 @@
 .adm-alert { color: #ad3030; background: #fff0f0 }
 .adm-settings .adm-alert { margin: 14px }
 .adm-toast { background: #103c35; color: white; position: fixed; bottom: 24px; right: 24px; max-width: calc(100% - 48px); z-index: 85; box-shadow: 0 8px 35px #14334030 }
+.adm-banner-fallback { display: flex; align-items: center; gap: 22px; padding: 20px 24px }
+.adm-banner-fallback .adm-thumb { width: 145px; aspect-ratio: 2; flex: none }
+.adm-banner-fallback p, .adm-banner-preview .adm-body p { color: var(--dim); font-size: 13px; margin-top: 4px }
+.adm-banner-row { grid-template-columns: 150px minmax(0,1fr) 104px auto }
+.adm-banner-row .adm-thumb { aspect-ratio: 2.1; background: #eef3f8 }
+.adm-banner-row .adm-thumb img { object-fit: contain }
+.adm-banner-row small { display: block; color: var(--blue); font-weight: 600; margin-bottom: 3px }
+.adm-badge.scheduled { color: #245f98; background: #e4f1fd }
+.adm-badge.expired { color: #954e1a; background: #fff0df }
+.adm-banner-editor { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(310px,1fr); align-items: start; gap: 22px }
+.adm-banner-editor .adm-field input { min-width: 0 }
+.adm-banner-editor .adm-body { grid-template-columns: minmax(0,1fr) }
+.adm-banner-editor .adm-body > .adm-hint { margin: -9px 0 0 }
+.adm-banner-preview { position: sticky; top: 18px }
+.adm-banner-preview .adm-empty { background: #f1f6fb; margin: 18px; border: 1px dashed #b4cada; border-radius: 9px }
+.adm-banner-preview .tr-artwork img { max-height: 42vh }
+.adm-language { display: flex; background: var(--pale); border-radius: 7px; padding: 3px; gap: 2px }
+.adm-language button { padding: 5px 10px; border-radius: 5px; font-size: 12px; font-weight: 600 }
+.adm-language button[aria-pressed=true] { color: white; background: var(--blue) }
+@media (max-width: 900px), (min-width: 1081px) and (max-width: 1180px) {
+  .adm-banner-editor { grid-template-columns: minmax(0,1fr) }
+  .adm-banner-preview { position: static }
+}
+@media (max-width: 620px) {
+  .adm-banner-fallback { align-items: start; flex-direction: column; gap: 12px; padding: 16px }
+  .adm-banner-row .adm-thumb { aspect-ratio: 1.4 }
+}
 .adm-spin { animation: adm-spin .85s linear infinite }
 @keyframes adm-spin { to { transform: rotate(360deg) } }
 

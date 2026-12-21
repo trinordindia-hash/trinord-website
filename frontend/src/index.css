@@ -68,6 +68,10 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .partner-marquee {
     overflow-x: auto;
     scrollbar-width: thin;

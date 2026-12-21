@@ -4,7 +4,7 @@ import { adminRequest } from '../../services/api'
 import { Alert, Heading, PreviewLink, SaveButton, TranslatedFields } from './shared'
 
 const content = [
-  ['homeContent', 'Homepage message', 'Optional. Leave blank to use the caption for each slide.', 3],
+  ['homeContent', 'Homepage message', 'Used on the gallery slideshow only. Hero banners have their own text.', 3],
   ['companyIntroduction', 'Company introduction', 'The company profile shown in About Us.', 6],
   ['vision', 'Vision', 'Shown below the introduction when filled in.', 3],
   ['mission', 'Mission', 'Shown below the vision when filled in.', 3],

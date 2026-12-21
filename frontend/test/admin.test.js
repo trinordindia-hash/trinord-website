@@ -10,7 +10,7 @@ const product = { _id: '102', name: { en: 'Door phone' }, category: 'cameras', a
 const photo = { _id: '103', title: { en: 'Showroom' }, imageUrl: '/assets/example.png', category: 'Store', active: true }
 const enquiry = { _id: '104', name: 'Test Customer', phone: '1234567890', message: 'Question about a camera', subject: 'Camera quote', createdAt: '2026-01-01', isRead: false }
 const settings = { email: 'store@example.test', companyIntroduction: { en: 'Example introduction' } }
-const records = { 'business-areas': [area], products: [product], gallery: [photo], settings }
+const records = { 'business-areas': [area], products: [product], gallery: [photo], 'hero-banners': [], settings }
 let root, server, dom
 const find = selector => document.querySelector(selector)
 async function until(condition) {
@@ -51,6 +51,12 @@ before(async () => {
     if (path.endsWith('/enquiries/104')) return Response.json(enquiry)
     if (path.endsWith('/enquiries')) return Response.json({ items: [enquiry], total: 1, count: 1, unread: Number(!enquiry.isRead) })
     const key = path.split('/').pop()
+    if (key === 'hero-banners' && options.method === 'POST') {
+      const created = { ...body, _id: 'banner-1', createdAt: new Date().toISOString() }
+      records[key].push(created)
+      return Response.json(created, { status: 201 })
+    }
+    if (key === 'banner-1' && options.method === 'PUT') return Response.json(Object.assign(records['hero-banners'][0], body))
     if (key === 'settings' && body) Object.assign(settings, body)
     if (key === 'products' && body) {
       const created = { ...body, _id: '105' }
@@ -82,7 +88,7 @@ async function visit(section, heading) {
 test('all admin links render their views and the editors load existing content', async () => {
   await until(() => find('h1')?.textContent === 'Dashboard')
   assert.equal(document.querySelectorAll('.adm-stat').length, 4)
-  assert.equal(document.querySelectorAll('.adm-sidebar nav a').length, 7)
+  assert.equal(document.querySelectorAll('.adm-sidebar nav a').length, 8)
   await visit('company', 'Company Content')
   const intro = find('[aria-label="Company introduction in English"]')
   assert.equal(intro.value, 'Example introduction')
@@ -116,7 +122,42 @@ test('all admin links render their views and the editors load existing content',
   await until(() => enquiry.isRead && !find('dialog'))
 })
 
+test('create, preview, hide and edit a homepage offer without changing the gallery', async () => {
+  await visit('banners', 'Hero Banners')
+  assert.ok(document.body.textContent.includes('Gallery slideshow is live'))
+  find('a[href="/admin#banners/new"]').click()
+  await until(() => find('.adm-banner-editor'))
+  const kind = find('.adm-banner-editor select')
+  kind.value = 'offer'
+  kind.dispatchEvent(new window.Event('change', { bubbles: true }))
+  change(find('[aria-label="Image URL"]'), '/assets/offer.jpg')
+  change(find('[aria-label="Headline in English"]'), 'Summer deal')
+  change(find('[aria-label="Headline in Marathi"]'), 'खास सवलत')
+  change(find('input[placeholder^="#contact"]'), '/products')
+  await until(() => find('[aria-label="Button text in English"]'))
+  change(find('[aria-label="Button text in English"]'), 'Shop now')
+  find('.adm-language button:last-child').click()
+  await until(() => find('.adm-banner-preview .tr-banner-title')?.textContent === 'खास सवलत')
+  const [start, end] = document.querySelectorAll('input[type="datetime-local"]')
+  change(start, '2030-05-01T10:00')
+  change(end, '2030-05-01T09:00')
+  await until(() => find('button[type=submit]').disabled)
+  change(start, '')
+  change(end, '')
+  await until(() => !find('button[type=submit]').disabled)
+  find('button[type=submit]').click()
+  await until(() => find('.adm-banner-row .live'))
+  assert.equal(records['hero-banners'][0].kind, 'offer')
+  find('[aria-label="Hide Summer deal"]').click()
+  await until(() => find('.adm-banner-row .adm-badge')?.textContent === 'Hidden')
+  find('[aria-label="Edit Summer deal"]').click()
+  await until(() => find('.adm-banner-editor'))
+  assert.equal(find('[aria-label="Headline in English"]').value, 'Summer deal')
+  assert.deepEqual(records.gallery, [photo])
+})
+
 test('the public homepage reads saved settings and only shows featured products, even with no slides', async () => {
+  records['hero-banners'] = []
   settings.companyIntroduction = { en: 'Published introduction' }
   records.products = [
     { ...product, featured: false },
@@ -138,4 +179,58 @@ test('the public homepage reads saved settings and only shows featured products,
   form.querySelector('button[type=submit]').click()
   await until(() => form.querySelector('[role=status]'))
   assert.equal(form.elements.namedItem('subject').value, '')
+})
+
+test('active promotions replace only the hero, with a linked artwork slide and gallery fallback', async () => {
+  records.gallery = [photo]
+  records['hero-banners'] = [
+    { _id: 'a', kind: 'offer', title: { en: 'Special pricing' }, imageUrl: '/assets/offer.png', linkUrl: '/products', buttonLabel: { en: 'Shop now' } },
+    { _id: 'b', layout: 'image', title: { en: 'Sale poster' }, imageUrl: '/assets/artwork.png', linkUrl: '#contact' },
+  ]
+  document.dispatchEvent(new window.Event('visibilitychange'))
+  await until(() => find('#home .tr-banner-title')?.textContent === 'Special pricing')
+  assert.equal(find('#home .tr-banner-button').getAttribute('href'), '/products')
+  assert.equal(find('#home .tr-banner-button').textContent, 'Shop now')
+  assert.equal(find('#gallery img').alt, 'Showroom')
+  find('#home button[aria-label="Next slide"]').click()
+  await until(() => find('#home .tr-artwork img'))
+  assert.equal(find('#home .tr-artwork img').alt, 'Sale poster')
+  assert.equal(find('#home .tr-artwork a').getAttribute('href'), '#contact')
+  records['hero-banners'] = []
+  document.dispatchEvent(new window.Event('visibilitychange'))
+  await until(() => find('#home h1')?.textContent === 'Showroom')
+})
+
+test('header navigation scrolls to each section, including repeat clicks and links from the catalogue', async t => {
+  const calls = []
+  const originalMatchMedia = window.matchMedia
+  let reduced = false
+  window.matchMedia = query => ({ ...originalMatchMedia(query), matches: reduced })
+  window.HTMLElement.prototype.scrollIntoView = function (options) {
+    calls.push({ id: this.id, ...options })
+  }
+  t.after(() => {
+    window.matchMedia = originalMatchMedia
+    delete window.HTMLElement.prototype.scrollIntoView
+  })
+  window.history.pushState(null, '', '/products')
+  window.dispatchEvent(new window.PopStateEvent('popstate'))
+  await until(() => !find('#home') && find('nav[aria-label="Primary navigation"]'))
+  const menu = find('button[aria-label="Toggle navigation"]')
+  menu.click()
+  await until(() => menu.getAttribute('aria-expanded') === 'true')
+
+  async function navigateTo(id) {
+    const count = calls.length
+    find('nav a[href="/#' + id + '"]').click()
+    await until(() => calls.length > count)
+    assert.equal(window.location.pathname, '/')
+    assert.equal(window.location.hash, '#' + id)
+    assert.deepEqual(calls.at(-1), { id, behavior: reduced ? 'instant' : 'smooth', block: 'start' })
+  }
+  await navigateTo('contact')
+  assert.equal(menu.getAttribute('aria-expanded'), 'false')
+  for (const id of ['contact', 'about', 'gallery', 'business', 'products', 'home']) await navigateTo(id)
+  reduced = true
+  await navigateTo('business')
 })
