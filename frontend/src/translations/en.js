@@ -1,5 +1,5 @@
 export default {
-  nav: ['HOME', 'PRODUCTS', 'WE DEAL WITH', 'GALLERY', 'ABOUT US', 'CONTACT US'],
+  nav: ['HOME', 'ABOUT US', 'WE DEAL WITH', 'PRODUCTS', 'GALLERY', 'CONTACT US'],
   explore: 'Explore Our Business',
   contact: 'Contact Us',
   heroCarousel: 'Business image highlights',
