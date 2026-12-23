@@ -74,6 +74,10 @@ export default function Home() {
         </div>
       </section>
 
+      <FeaturedProducts />
+      <Solutions />
+      <MediaGallery />
+
       <section id="about" className="site-section">
         <div className="site-container company-profile">
           <div className="company-photo">
@@ -94,8 +98,6 @@ export default function Home() {
         </div>
       </section>
 
-      <Solutions />
-      <FeaturedProducts />
       <section className="site-section benefits">
         <div className="site-container">
           <div className="eyebrow">{en ? 'Our approach' : 'आमचा दृष्टिकोन'}</div>
@@ -108,7 +110,7 @@ export default function Home() {
         </div>
       </section>
 
-      <MediaGallery />
+      <Contact />
       <section className="partners" aria-labelledby="partners-heading">
         <div className="site-container">
           <h2 id="partners-heading">{en ? 'Our partners' : 'आमचे भागीदार'}</h2>
@@ -132,7 +134,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <Contact />
     </>
   )
 }

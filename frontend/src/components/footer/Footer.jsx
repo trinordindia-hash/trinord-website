@@ -16,7 +16,7 @@ export default function Footer() {
           <div>
             <Link className="wordmark" to="/#home">
               <img src="/assets/trinord-logo.png" alt="" />
-              <span>TRINORD<sup aria-hidden="true">®</sup><small>PVT. LTD.</small></span>
+              <span>TRINORD <small>PRIVATE LIMITED</small><sup aria-hidden="true">®</sup></span>
             </Link>
             <p>{en ? 'Security, networking and workplace technology.' : 'सुरक्षा, नेटवर्किंग आणि कार्यालयीन तंत्रज्ञान.'}</p>
           </div>

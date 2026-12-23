@@ -38,14 +38,14 @@ export default function Header() {
   return (
     <header ref={header} className="site-header sticky top-0 z-50 h-(--header-height) bg-white">
       <div className="site-container flex h-full items-center gap-1 sm:gap-3 lg:gap-5">
-        <Link className="wordmark" to="/#home" onClick={() => setOpen(false)} aria-label="Trinord homepage">
+        <Link className="wordmark" to="/#home" onClick={() => setOpen(false)} aria-label="Trinord Private Limited homepage">
           <img src="/assets/trinord-logo.png" alt="" />
-          <span>TRINORD<sup aria-hidden="true">®</sup><small>PVT. LTD.</small></span>
+          <span>TRINORD <small>PRIVATE LIMITED</small><sup aria-hidden="true">®</sup></span>
         </Link>
-        <a className="ml-auto grid size-11 shrink-0 place-items-center rounded-full bg-[#25d366] text-white lg:order-last lg:ml-0 min-[1360px]:fixed min-[1360px]:right-[22px] min-[1360px]:bottom-[22px] min-[1360px]:size-14 min-[1360px]:shadow-lg" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp" onClick={() => setOpen(false)}>
+        <a className="whatsapp-shortcut grid size-11 shrink-0 place-items-center rounded-full bg-[#25d366] text-white lg:order-last min-[1360px]:fixed min-[1360px]:right-[22px] min-[1360px]:bottom-[22px] min-[1360px]:size-14 min-[1360px]:shadow-lg" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp" onClick={() => setOpen(false)}>
           <MessageCircle />
         </a>
-        <button ref={toggle} className="grid size-11 shrink-0 cursor-pointer place-items-center text-[#064675] lg:hidden" type="button" onClick={() => setOpen(value => !value)} aria-label="Toggle navigation" aria-expanded={open} aria-controls="primary-nav">
+        <button ref={toggle} className="ml-auto grid size-11 shrink-0 cursor-pointer place-items-center text-[#064675] lg:hidden" type="button" onClick={() => setOpen(value => !value)} aria-label="Toggle navigation" aria-expanded={open} aria-controls="primary-nav">
           {open ? <X /> : <Menu />}
         </button>
         <DesktopNavigation open={open} onNavigate={() => setOpen(false)} />

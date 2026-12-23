@@ -1,1 +1,1 @@
-export const navigationSections = ['home', 'about', 'business', 'products', 'gallery', 'contact']
+export const navigationSections = ['home', 'products', 'business', 'gallery', 'about', 'contact']

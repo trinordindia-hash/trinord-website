@@ -182,6 +182,19 @@ test('the public homepage reads saved settings and only shows featured products,
   assert.equal(form.elements.namedItem('subject').value, '')
 })
 
+test('contact numbers dial the correct teams and partners follow the map before the footer', () => {
+  const calls = Array.from(document.querySelectorAll('#contact a[href^="tel:"]'), link => [
+    link.parentElement.querySelector('strong').textContent, link.textContent, link.getAttribute('href'),
+  ])
+  assert.deepEqual(calls, [
+    ['Support', '+91 90 11 6666 94', 'tel:+919011666694'],
+    ['Business', '+91 7507 192 292', 'tel:+917507192292'],
+  ])
+  assert.ok(find('#contact .office-location:last-child'))
+  assert.ok(find('main > #contact + .partners:last-child'))
+  assert.ok(find('main + .site-footer'))
+})
+
 test('the office map and address links use the Trinord pin and respect a later change of address', async () => {
   const address = 'Nagar, Manmad Rd, Savedi, Ahilyanagar, Maharashtra 414003, India'
   const directions = find('.office-location .action')
@@ -256,6 +269,15 @@ test('header navigation scrolls to each section, including repeat clicks and lin
   }
   await navigateTo('contact')
   assert.equal(menu.getAttribute('aria-expanded'), 'false')
+  const order = ['home', 'products', 'business', 'gallery', 'about', 'contact']
+  const labels = ['Home', 'Products', 'Solutions', 'Gallery', 'About Us', 'Contact Us']
+  for (const selector of ['#primary-nav a', '.footer-links a']) {
+    const links = Array.from(document.querySelectorAll(selector))
+    assert.deepEqual(links.map(link => (link.hash || link.pathname).slice(1)), order)
+    assert.deepEqual(links.map(link => link.textContent), labels)
+  }
+  assert.equal(document.querySelectorAll('#primary-nav a.nav-link').length, 6)
+  assert.deepEqual(Array.from(document.querySelectorAll('main > section[id]'), section => section.id), order)
   for (const id of ['contact', 'about', 'gallery', 'business', 'products', 'home']) await navigateTo(id)
   reduced = true
   await navigateTo('business')

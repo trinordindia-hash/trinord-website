@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '../../hooks/useLanguage'
 import { translations } from '../../translations'
 import { navigationSections } from '../../data/navigation'
@@ -37,9 +36,9 @@ export default function DesktopNavigation({ open, onNavigate }) {
           to={`/#${navigationSections[index]}`}
           onClick={onNavigate}
           aria-current={currentSection === navigationSections[index] ? 'location' : undefined}
-          className={navigationSections[index] === 'contact' ? 'nav-contact' : 'nav-link'}
+          className="nav-link"
         >
-          {label}{navigationSections[index] === 'contact' && <ArrowUpRight size={17} />}
+          {label}
         </Link>
       ))}
       <LanguageSwitcher />
