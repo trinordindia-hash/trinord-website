@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Mail, MapPin, MessageCircle, Phone, Plus, X } from 'lucide-react'
 import { adminRequest } from '../../services/api'
+import { officeLocation } from '../../utils/constants'
 import { Alert, Heading, PreviewLink, SaveButton, TranslatedFields } from './shared'
 
 const content = [
@@ -71,7 +72,7 @@ export default function Settings({ settings, company, onSave }) {
               <label className="adm-field"><span><MapPin />Business address *</span>
                 <textarea value={draft.address} required rows={3} maxLength={600} onChange={e => set('address', e.target.value)} />
               </label>
-              <a className="adm-link" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(draft.address)}>Check location on Google Maps</a>
+              <a className="adm-link" target="_blank" rel="noreferrer" href={officeLocation(draft.address).mapUrl}>Check location on Google Maps</a>
             </div>
           </>}
           <Alert>{error}</Alert>

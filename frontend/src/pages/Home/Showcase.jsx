@@ -12,11 +12,9 @@ const interval = 7500
 const cameraPhoto = '/assets/security-hero.webp'
 const firePhoto = '/assets/fire-hero.webp'
 
-// The original brochure graphics include headlines. Use text-free images only
-// behind the corresponding hero copy, leaving the gallery and uploads intact.
+// The saved security brochure has its own headline. Keep the hero text readable.
 function backdrop(slide) {
   if (slide.image === '/assets/brochure/Smart%20Home%20Security%20System.png') return cameraPhoto
-  if (slide.image === '/assets/brochure/fire-safety.png') return firePhoto
   return slide.image
 }
 

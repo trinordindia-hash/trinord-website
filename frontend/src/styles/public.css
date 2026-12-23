@@ -106,10 +106,9 @@
 .solution-detail { padding: 0 .75rem .875rem 2.3rem; font-size: .95rem }
 .solution-mobile-image { display: none }
 .solution-photo { position: sticky; top: calc(var(--header-height) + 2rem); background: var(--ink); border-radius: 1.125rem; overflow: hidden; box-shadow: 0 20px 40px #18324d1a }
-.solution-photo img { width: 100%; aspect-ratio: 1.72; object-fit: contain; background: #fff; animation: reveal-photo .4s ease-out }
+.solution-photo img { width: 100%; aspect-ratio: 1.72; object-fit: contain; background: #fff }
 .solution-photo figcaption { display: flex; align-items: center; font-size: 1.1rem; font-weight: 700; color: white; padding: 1.5rem; gap: 1rem }
 .solution-photo figcaption span { color: #ff9b54; border-right: 1px solid #ffffff42; padding-right: 1rem; font-variant-numeric: tabular-nums }
-@keyframes reveal-photo { from { transform: scale(1.035); opacity: .7 } }
 
 /* Product catalogue */
 .product-rail {
@@ -209,8 +208,21 @@
 .contact-details > div { display: flex; gap: 1rem; align-items: start }
 .contact-details svg { flex: none; color: #c8570c; width: 20px }
 .contact-details strong { display: block; font-size: .8rem; color: var(--muted); margin-bottom: .15rem }
-.contact-details a:hover { text-decoration: underline }
-.contact iframe { width: 100%; grid-column: 1/-1; height: clamp(15rem, 30vw, 21rem); border: none; border-radius: 1rem }
+.contact-details a:hover, .office-heading p a:hover { text-decoration: underline }
+.office-location { grid-column: 1/-1; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: white }
+.office-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: clamp(1.15rem, 2.5vw, 2rem) }
+.office-heading h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: .25rem }
+.office-heading p { font-size: .95rem; color: var(--muted) }
+.office-location .office-map { display: block; width: 100%; height: clamp(16rem, 30vw, 22rem); isolation: isolate; border: none; font-family: inherit; background: #e7edf0 }
+.office-map .office-pin a { position: relative; display: grid; place-items: center; height: 44px; color: white; background: var(--ink); font-size: 1rem; font-weight: 700; border: 2px solid white; border-radius: .8rem; box-shadow: 0 4px 12px #08234742 }
+.office-map .office-pin a::before { content: ''; position: absolute; top: 100%; border: 9px solid transparent; border-top-color: var(--ink) }
+.office-map .office-pin a::after { content: ''; position: absolute; top: 51px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px white, 0 0 0 8px #ff812b45 }
+.office-map .office-pin a:hover { color: #ffad71 }
+.office-map .leaflet-control-zoom a { font-family: inherit }
+.map-fallback { display: flex; gap: .6rem; align-items: center; justify-content: center; padding: 1.25rem; background: var(--ink); color: white; font-size: .9rem }
+@media (width < 40rem) {
+  .office-heading .action { width: 100% }
+}
 .enquiry-form { display: grid; align-content: center; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: clamp(1.15rem, 3.3vw, 2.75rem); border: 1px solid var(--line); background: white; border-radius: 1.15rem; box-shadow: 0 1rem 2.5rem #0719310a }
 .enquiry-form > :is(div:nth-child(n + 3), button, p) { grid-column: 1/-1 }
 .enquiry-form label { display: block; font-size: .84rem; font-weight: 750; margin-bottom: .45rem }
@@ -299,6 +311,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .product-rail { scroll-behavior: auto }
-  .site-content .solution-photo img { animation: none }
-  .site-content *, .site-header * { transition: none }
+  .site-content *, .site-header *, .solution-row h3 svg, .solution-row .text-link svg { transition: none }
 }

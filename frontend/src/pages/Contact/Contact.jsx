@@ -2,6 +2,7 @@ import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { useLanguage } from '../../hooks/useLanguage'
 import { useSiteContent } from '../../hooks/useSiteContent'
 import ContactForm from '../../components/contact/ContactForm'
+import OfficeMap from '../../components/contact/OfficeMap'
 import WhatsAppButton from '../../components/common/WhatsAppButton'
 
 export default function Contact() {
@@ -25,12 +26,12 @@ export default function Contact() {
               </div>
             ))}
             <div><Mail /><a href={`mailto:${settings.email}`}>{settings.email}</a></div>
-            <div><MapPin /><span>{settings.address}</span></div>
+            <div><MapPin /><a href={settings.location.mapUrl} target="_blank" rel="noreferrer">{settings.address}</a></div>
           </div>
           <WhatsAppButton className="action action-navy"><MessageCircle size={19} />WhatsApp</WhatsAppButton>
         </div>
         <ContactForm />
-        <iframe title="Trinord location" src={'https://www.google.com/maps?q=' + encodeURIComponent(settings.address) + '&output=embed'} loading="lazy" />
+        <OfficeMap address={settings.address} location={settings.location} />
       </div>
     </section>
   )

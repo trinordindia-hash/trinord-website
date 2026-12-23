@@ -1,6 +1,6 @@
 # Website photography
 
-The security slide uses [security-hero.webp](../frontend/public/assets/security-hero.webp), an illustrative image generated with the built-in imagegen tool and encoded as WebP. The homepage, gallery and product catalogue share the updated defaults. The original brochure files and admin uploads remain available.
+The security slide uses [security-hero.webp](../frontend/public/assets/security-hero.webp), an illustrative image generated with the built-in imagegen tool and encoded as WebP. The homepage, gallery and product catalogue share the updated defaults. Saved security records still use the [original security graphic](../frontend/public/assets/brochure/Smart%20Home%20Security%20System.png).
 
 ## Security camera prompt
 
@@ -46,4 +46,4 @@ A premium, realistic editorial photo in a 16:9 wide landscape composition illust
 
 ## Existing photographs
 
-[office.webp](../frontend/public/assets/office.webp) uses the original CompanyProfile.png. The servers, interactive panel, biometrics, point of sale, home cinema, equipment rental, gaming, and fire panel photos are optimized copies of the corresponding [brochure assets](../frontend/public/assets/brochure/). See the [photographer credits](../frontend/public/assets/products/PHOTO-CREDITS.txt) for the four stock photos.
+[office.webp](../frontend/public/assets/office.webp) is an optimized copy of the original office photograph. The servers, interactive panel, biometrics, point of sale, home cinema, equipment rental, gaming, and fire panel photos are also [served as WebP](../frontend/public/assets/products/). The [original brochure pages](../brochure-pages/) are kept outside the website build. See the [photographer credits](../frontend/public/assets/products/PHOTO-CREDITS.txt) for the four stock photos.

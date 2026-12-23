@@ -30,4 +30,4 @@ npm run dev
 - Express/Mongoose content and enquiry APIs
 - MongoDB Atlas and deployment-ready environment configuration
 
-The supplied 8-page brochure images are stored in `frontend/public/assets/brochure`. Vision, mission and some supporting text are clearly editable placeholders where the brochure did not provide final wording.
+The eight original brochure pages are stored in [brochure-pages](brochure-pages/). Vision, mission and some supporting text are clearly editable placeholders where the brochure did not provide final wording.

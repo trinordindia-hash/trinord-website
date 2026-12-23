@@ -113,6 +113,7 @@ test('all admin links render their views and the editors load existing content',
   assert.ok(document.body.textContent.includes('Showroom'))
   await visit('settings', 'Contact Settings')
   assert.equal(find('input[type=email]').value, 'store@example.test')
+  assert.equal(find('.adm-contact-group a.adm-link').href, 'https://maps.app.goo.gl/3pJpo39yw4DkQbCW7')
   await visit('enquiries', 'Enquiries')
   await until(() => find('a.adm-inbox-row'))
   find('a.adm-inbox-row').click()
@@ -179,6 +180,31 @@ test('the public homepage reads saved settings and only shows featured products,
   form.querySelector('button[type=submit]').click()
   await until(() => form.querySelector('[role=status]'))
   assert.equal(form.elements.namedItem('subject').value, '')
+})
+
+test('the office map and address links use the Trinord pin and respect a later change of address', async () => {
+  const address = 'Nagar, Manmad Rd, Savedi, Ahilyanagar, Maharashtra 414003, India'
+  const directions = find('.office-location .action')
+  assert.equal(find('.office-heading h3').textContent, 'Trinord Pvt. Ltd.')
+  assert.equal(find('.office-heading p').textContent, address)
+  const mapUrl = 'https://maps.app.goo.gl/3pJpo39yw4DkQbCW7'
+  assert.equal(directions.href, 'https://www.google.com/maps/dir/?api=1&destination=19.1286754%2C74.7258322')
+  assert.equal(find('.contact-details a[href*="maps.app.goo.gl"]').href, mapUrl)
+  assert.equal(find('.office-heading p a').href, mapUrl)
+  assert.equal(find('.footer-contact p a').href, mapUrl)
+  assert.ok(find('.office-map[role=region]'))
+  try {
+    settings.address = 'Updated office address'
+    document.dispatchEvent(new window.Event('visibilitychange'))
+    await until(() => find('iframe.office-map'))
+    assert.equal(new URL(find('.office-heading .action').href).searchParams.get('destination'), settings.address)
+    assert.equal(new URL(find('.office-heading p a').href).searchParams.get('query'), settings.address)
+    assert.equal(new URL(find('iframe.office-map').src).searchParams.get('q'), settings.address)
+  } finally {
+    delete settings.address
+    document.dispatchEvent(new window.Event('visibilitychange'))
+    await until(() => find('.office-map[role=region]'))
+  }
 })
 
 test('active promotions replace only the hero, with a linked artwork slide and gallery fallback', async () => {
@@ -291,9 +317,15 @@ test('visitors can choose a solution, browse images, and open featured product d
   find('#networking button').click()
   await until(() => find('#networking button').getAttribute('aria-expanded') === 'true')
   assert.equal(find('#cameras .solution-detail').hidden, true)
+  assert.ok(find('#cameras .solution-detail').hasAttribute('inert'))
+  assert.ok(!find('#networking .solution-detail').hasAttribute('inert'))
   assert.equal(find('#networking .solution-detail p').textContent, 'Switches and routers')
   find('#networking button').click()
   await until(() => find('#networking .solution-detail').hidden)
+  assert.ok(find('#networking .solution-detail').hasAttribute('inert'))
+  find('#networking button').click()
+  await until(() => !find('#networking .solution-detail').hidden)
+  assert.equal(document.querySelectorAll('.solution-row [aria-expanded=true]').length, 1)
 
   find('#gallery-images button').click()
   await until(() => find('dialog[open] #photo-caption'))

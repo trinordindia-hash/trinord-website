@@ -32,7 +32,7 @@ export default function Footer() {
               <a key={phone + index} href={`tel:${settings.phoneLinks[index]}`}>{phone}</a>
             ))}
             <a href={`mailto:${settings.email}`}>{settings.email}</a>
-            <p>{settings.address}</p>
+            <p><a href={settings.location.mapUrl} target="_blank" rel="noreferrer">{settings.address}</a></p>
           </div>
         </div>
         <div className="footer-bottom">
