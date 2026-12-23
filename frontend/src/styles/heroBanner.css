@@ -19,11 +19,11 @@
 .tr-banner-content {
   display: flex;
   align-items: center;
-  min-height: clamp(470px, 47cqw, 700px);
-  padding: 72px max(6cqw, (100% - 1180px) / 2) 90px;
+  min-height: clamp(26rem, min(68svh, 62cqw), 43.75rem);
+  padding: clamp(2.5rem, 6cqw, 4.5rem) max(var(--site-gutter), (100% - 1180px) / 2) 6rem;
   background: linear-gradient(90deg, #062945f7 0%, #07375bd9 42%, #0834511a 100%);
 }
-.tr-banner-copy { width: min(64%, 720px) }
+.tr-banner-copy { width: min(72%, 720px); min-width: 0 }
 .tr-banner-label {
   display: inline-flex;
   align-items: center;
@@ -39,7 +39,8 @@
 .tr-banner .tr-banner-title {
   display: block;
   margin-top: .26em;
-  font-size: clamp(38px, 5.3cqw, 78px);
+  font-size: clamp(2rem, 5.3cqw, 4.875rem);
+  text-wrap: balance;
   letter-spacing: -.04em;
   font-weight: 700;
   line-height: 1.08;
@@ -49,6 +50,7 @@
 .tr-banner-copy p { margin-top: 1em; font-size: clamp(16px, 1.55cqw, 22px); line-height: 1.55; color: #eef7ff; white-space: pre-line }
 .tr-banner-button {
   margin-top: 1.65em;
+  max-width: 100%;
   display: inline-flex;
   align-items: center;
   gap: .8em;
@@ -61,15 +63,29 @@
   line-height: 1.4;
 }
 .tr-banner-button:hover { background: #ffb46d }
-.tr-banner-button svg { width: 1.2em; height: 1.2em }
-.tr-artwork img { display: block; width: 100%; max-height: 78vh; object-fit: contain }
+.tr-banner-button svg { flex: none; width: 1.2em; height: 1.2em }
+.tr-artwork img { display: block; width: 100%; max-height: min(78svh, 54rem); object-fit: contain }
 .tr-artwork a { display: block }
 .tr-preview .tr-banner-content { min-height: 49cqw; padding: 6cqw }
 .tr-preview .tr-banner-label { font-size: max(9px, 1.6cqw) }
-.tr-preview .tr-banner-title { font-size: max(18px, 5cqw) }
 .tr-preview p { font-size: max(11px, 2cqw) }
 .tr-preview .tr-banner-button { font-size: max(10px, 1.9cqw) }
-@media (max-width: 700px) {
+@container (max-width: 44rem) {
   .tr-banner-copy { width: 100% }
-  .tr-banner-content { background: linear-gradient(90deg, #062945f2, #07375b9e) }
+  .tr-banner-content { background: linear-gradient(90deg, #062945f2, #07375bb3) }
+  .tr-banner .tr-banner-title { font-size: clamp(2rem, 8.8cqw, 2.5rem) }
+}
+.tr-preview .tr-banner-title { font-size: max(18px, 5cqw) }
+
+@media (max-height: 30rem) and (orientation: landscape) {
+  .tr-banner:not(.tr-preview) .tr-banner-content {
+    min-height: calc(100svh - var(--header-height));
+    padding-block: 1rem 4.5rem;
+  }
+  .tr-banner h1.tr-banner-title {
+    margin-block: .375rem;
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+  }
+  .tr-banner:not(.tr-preview) p { margin-top: .5rem; font-size: 1rem }
+  .tr-banner a.tr-banner-button { margin-top: .875rem }
 }

@@ -1,0 +1,167 @@
+.showcase {
+  position: relative;
+  isolation: isolate;
+  background: #041225;
+  color: white;
+  overflow: hidden;
+}
+
+.showcase-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(36rem, 46vw, 44rem);
+  padding-block: clamp(3.25rem, 5vw, 5.5rem) 8.75rem;
+}
+
+.showcase-photo, .showcase-stage::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.showcase-photo {
+  object-fit: cover;
+  object-position: 65% center;
+  animation: photo-in .8s ease-out;
+}
+
+.showcase-stage::after {
+  content: '';
+  background: linear-gradient(0deg, #020e20e0, transparent 32%),
+    linear-gradient(90deg, #031127fa 0%, #041731ed 30%, #03112799 53%, #0415291c 92%);
+}
+
+.showcase-photo.camera {
+  object-position: 35% center;
+}
+
+.showcase-stage:has(.camera, .fire)::after {
+  background: linear-gradient(0deg, #020d1eed, transparent 32%),
+    linear-gradient(90deg, #041026ba, #05132777 37%, transparent 62%);
+}
+
+.showcase-copy { position: relative; z-index: 1 }
+.showcase .eyebrow, .site-content .tr-banner-label { color: #ffad71 }
+.slide-intro { animation: copy-in .55s ease-out }
+.slide-intro h1 {
+  margin-block: 1.35rem;
+  width: min(53%, 38rem);
+  font-size: clamp(3rem, 5.05vw, 4.7rem);
+  font-weight: 800;
+  line-height: 1.055;
+  letter-spacing: -.052em;
+  text-wrap: balance;
+}
+.slide-intro h1 em { font-style: normal; color: #ff8736 }
+.slide-intro p {
+  width: min(48%, 30rem);
+  font-size: clamp(1rem, 1.27vw, 1.16rem);
+  color: #d6e3f3;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.hero-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .9rem }
+.showcase .tr-banner-content { padding-bottom: 8.75rem }
+.showcase-controls {
+  position: absolute;
+  inset: auto 0 2rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.artwork .showcase-controls { position: static; padding-block: .85rem }
+.slide-transport, .slide-number, .slide-previews {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+}
+.slide-transport button, .slide-previews button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  background: #081d3663;
+  color: white;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.slide-transport button svg { width: 19px }
+.slide-transport button:hover { background: white; color: var(--ink) }
+.slide-number {
+  position: relative;
+  gap: .42rem;
+  padding-inline: .7rem;
+  height: 44px;
+  font-size: .8rem;
+  color: #c1ccdb;
+  font-variant-numeric: tabular-nums;
+}
+.slide-number strong { color: white; font-size: 1rem }
+.slide-number:focus-within { outline: 2px solid white }
+.slide-number select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 1rem }
+.slide-progress { height: 2px; width: clamp(5rem, 10vw, 9rem); background: #ffffff4d }
+.slide-progress span { display: block; height: 100%; background: #ff8736; transform-origin: left; animation: slide-time linear both }
+.slide-transport .slide-pause { border-color: transparent; background: transparent }
+.slide-transport .slide-pause svg { width: 15px; fill: currentColor }
+.slide-previews button { width: clamp(4rem, 7.2vw, 6.5rem); height: clamp(2.875rem, 4.5vw, 4.25rem); border-radius: .6rem; padding: 3px; background: #03112799; border-color: #ffffff47 }
+.slide-previews img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: .35rem; opacity: .72; transition: opacity .25s }
+.slide-previews button[aria-pressed=true] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) }
+.slide-previews button:is(:hover, [aria-pressed=true]) img { opacity: 1 }
+.slide-previews button:hover { transform: translateY(-3px) }
+
+@keyframes copy-in { from { opacity: .3; transform: translateY(11px) } }
+@keyframes photo-in { from { opacity: .5; transform: scale(1.025) } }
+@keyframes slide-time { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+
+@media (width < 64rem) {
+  .showcase-stage { min-height: 33rem; padding-block: 3.25rem 7.5rem }
+  .slide-intro h1 { font-size: 5.65vw; width: 56% }
+  .slide-intro p { width: 52% }
+  .showcase-photo.camera { object-position: 36% center }
+  .showcase-photo.fire { object-position: 83% center }
+  .showcase-controls { bottom: 1.6rem }
+}
+@media (width < 45rem) {
+  .showcase-stage { padding-block: clamp(11.75rem, 56vw, 20rem) 6.5rem; min-height: auto }
+  .showcase-photo { height: clamp(14rem, 68vw, 24rem); object-position: center }
+  .showcase-photo.camera, .showcase-photo.fire { object-position: right center }
+  .showcase-stage::after, .showcase-stage:has(.camera, .fire)::after {
+    background: linear-gradient(to top, #041225, transparent 65%);
+    height: clamp(14rem, 68vw, 24rem);
+  }
+  .slide-intro h1 { font-size: clamp(2.15rem, 9vw, 3.125rem); width: 100%; margin-block: .875rem }
+  .slide-intro p { width: 100%; font-size: .975rem }
+  .hero-actions { gap: .625rem; margin-top: 1.5rem }
+  .hero-actions .action { padding-inline: .9rem; flex: 1 0 auto; font-size: .86rem }
+  .slide-previews { display: none }
+  .showcase-controls { bottom: 1.25rem }
+  .slide-transport { width: 100%; gap: .5rem }
+  .slide-progress { flex: 1; min-width: 1rem }
+  .slide-number { padding-inline: .35rem }
+  .showcase .tr-banner-content { padding-bottom: 6.75rem }
+}
+@media (width < 22.5rem) {
+  .hero-actions .action { padding-inline: .6rem; gap: .35rem; font-size: .8rem }
+}
+@media (max-height: 30rem) and (orientation: landscape) {
+  .showcase-stage { min-height: 22rem; padding-block: 2rem 6rem }
+  .showcase-photo, .showcase-stage::after, .showcase-stage:has(.camera, .fire)::after { height: 100% }
+  .showcase-photo.camera { object-position: 26% center }
+  .showcase-stage::after, .showcase-stage:has(.camera, .fire)::after { background: linear-gradient(90deg, #031127ee, #031127c4 47%, #03112722) }
+  .slide-intro h1 { font-size: 2rem; width: 62%; margin-block: .6rem }
+  .slide-intro p { width: 60%; font-size: .9rem }
+  .hero-actions { margin-top: 1rem }
+  .hero-actions .action { flex: none }
+  .showcase-controls { bottom: .8rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-photo, .slide-intro { animation: none }
+}

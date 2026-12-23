@@ -1,34 +1,44 @@
+import { ArrowUp } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { useLanguage } from '../../hooks/useLanguage'
 import { useSiteContent } from '../../hooks/useSiteContent'
+import { navigationSections } from '../../data/navigation'
+import { translations } from '../../translations'
+
 export default function Footer() {
   const { language } = useLanguage()
-  const { settings: COMPANY } = useSiteContent()
-
+  const { settings } = useSiteContent()
+  const en = language === 'en'
   return (
-    <footer className="bg-[#09283e] py-16 pb-6 text-[#d3dfe7]">
-      <div className="mx-auto w-[min(1180px,calc(100%-40px))] max-[640px]:w-[calc(100%-28px)]">
-        <div className="grid grid-cols-[1.5fr_1fr_1fr_1.2fr] gap-10 max-[980px]:grid-cols-2 max-[640px]:grid-cols-1">
+    <footer className="site-footer">
+      <div className="site-container">
+        <div className="footer-layout">
           <div>
-            <a className="flex items-center gap-2 text-[27px] font-black tracking-[-0.04em] text-white" href="/#home">
-              <img className="size-[42px] shrink-0 rounded-full object-cover" src="/assets/trinord-logo.png" alt="" />
-              <span className="text-[#f58220]">TRINORD</span>
-            </a>
-            <p className="max-w-[290px] leading-[1.7]">commitment of  satisfaction!</p>
+            <Link className="wordmark" to="/#home">
+              <img src="/assets/trinord-logo.png" alt="" />
+              <span>TRINORD<sup aria-hidden="true">®</sup><small>PVT. LTD.</small></span>
+            </Link>
+            <p>{en ? 'Security, networking and workplace technology.' : 'सुरक्षा, नेटवर्किंग आणि कार्यालयीन तंत्रज्ञान.'}</p>
           </div>
-          
-         
-          <div>
-            <h4 className="mb-[18px] font-bold text-white">{language === 'en' ? 'Contact' : 'संपर्क'}</h4>
-            {COMPANY.phones.map((phone, index) => (
-              <a className="my-2 block text-sm hover:text-white" key={phone + index} href={`tel:${COMPANY.phoneLinks[index]}`}>{phone}</a>
+          <div className="footer-links">
+            <h3>{en ? 'Explore' : 'अधिक माहिती'}</h3>
+            {navigationSections.map((id, index) =>
+              <Link key={id} to={id === 'products' ? '/products' : '/#' + id}>{translations[language].nav[index]}</Link>
+            )}
+          </div>
+          <div className="footer-contact">
+            <h3>{en ? 'Contact' : 'संपर्क'}</h3>
+            {settings.phones.map((phone, index) => (
+              <a key={phone + index} href={`tel:${settings.phoneLinks[index]}`}>{phone}</a>
             ))}
-            <a className="my-2 block text-sm hover:text-white" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
-            <p className="text-sm">{COMPANY.address}</p>
+            <a href={`mailto:${settings.email}`}>{settings.email}</a>
+            <p>{settings.address}</p>
           </div>
         </div>
-        <div className="mt-[42px] flex justify-between border-t border-white/10 pt-5 text-[13px] max-[640px]:flex-col max-[640px]:gap-2">
-          <span>© SINCE 2022 {COMPANY.name}</span>
-          <span>GSTIN: {COMPANY.gstin}</span>
+        <div className="footer-bottom">
+          <span>© {settings.name} · {en ? 'Since 2022' : '२०२२ पासून'}</span>
+          <span>GSTIN {settings.gstin}</span>
+          <a href="#root" aria-label={en ? 'Back to top' : 'वर जा'}><ArrowUp size={18} /></a>
         </div>
       </div>
     </footer>

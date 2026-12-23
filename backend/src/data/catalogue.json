@@ -2,7 +2,7 @@
   "business-areas": [
     {
       "_id": "ba0000000000000000000001",
-      "imageUrl": "/assets/brochure/Smart%20Home%20Security%20System.png",
+      "imageUrl": "/assets/security-hero.webp",
       "active": true,
       "slug": "security",
       "name": {
@@ -20,7 +20,7 @@
     },
     {
       "_id": "ba0000000000000000000002",
-      "imageUrl": "/assets/brochure/networking-servers.png",
+      "imageUrl": "/assets/products/servers.webp",
       "active": true,
       "slug": "networking",
       "name": {
@@ -38,7 +38,7 @@
     },
     {
       "_id": "ba0000000000000000000003",
-      "imageUrl": "/assets/brochure/License%20Software.jpg",
+      "imageUrl": "/assets/products/software.webp",
       "active": true,
       "slug": "software",
       "name": {
@@ -56,7 +56,7 @@
     },
     {
       "_id": "ba0000000000000000000004",
-      "imageUrl": "/assets/brochure/Smart%20Interactive%20Panel%20.png",
+      "imageUrl": "/assets/products/interactive-panel.webp",
       "active": true,
       "slug": "interactive",
       "name": {
@@ -74,7 +74,7 @@
     },
     {
       "_id": "ba0000000000000000000005",
-      "imageUrl": "/assets/brochure/Attendance%20System%20.png",
+      "imageUrl": "/assets/products/attendance.webp",
       "active": true,
       "slug": "attendance-pos",
       "name": {
@@ -92,7 +92,7 @@
     },
     {
       "_id": "ba0000000000000000000006",
-      "imageUrl": "/assets/brochure/access-communication.png",
+      "imageUrl": "/assets/products/radios.webp",
       "active": true,
       "slug": "access-communication",
       "name": {
@@ -110,7 +110,7 @@
     },
     {
       "_id": "ba0000000000000000000007",
-      "imageUrl": "/assets/brochure/home-audio-cinema-gaming.png",
+      "imageUrl": "/assets/products/home-cinema.webp",
       "active": true,
       "slug": "audio-gaming",
       "name": {
@@ -128,7 +128,7 @@
     },
     {
       "_id": "ba0000000000000000000008",
-      "imageUrl": "/assets/brochure/Asset%20Services.png",
+      "imageUrl": "/assets/products/equipment-rental.webp",
       "active": true,
       "slug": "asset-services",
       "name": {
@@ -148,7 +148,7 @@
   "products": [
     {
       "_id": "cd0000000000000000000001",
-      "imageUrl": "/assets/brochure/Smart%20Home%20Security%20System.png",
+      "imageUrl": "/assets/security-hero.webp",
       "active": true,
       "category": "security",
       "name": {
@@ -163,7 +163,7 @@
     },
     {
       "_id": "cd0000000000000000000002",
-      "imageUrl": "/assets/brochure/fire-safety.png",
+      "imageUrl": "/assets/fire-hero.webp",
       "active": true,
       "category": "security",
       "name": {
@@ -178,7 +178,7 @@
     },
     {
       "_id": "cd0000000000000000000003",
-      "imageUrl": "/assets/brochure/networking-servers.png",
+      "imageUrl": "/assets/products/servers.webp",
       "active": true,
       "category": "networking",
       "name": {
@@ -193,7 +193,7 @@
     },
     {
       "_id": "cd0000000000000000000004",
-      "imageUrl": "/assets/brochure/License%20Software.jpg",
+      "imageUrl": "/assets/products/software.webp",
       "active": true,
       "category": "software",
       "name": {
@@ -208,7 +208,7 @@
     },
     {
       "_id": "cd0000000000000000000005",
-      "imageUrl": "/assets/brochure/Smart%20Interactive%20Panel%20.png",
+      "imageUrl": "/assets/products/interactive-panel.webp",
       "active": true,
       "category": "interactive",
       "name": {
@@ -223,7 +223,7 @@
     },
     {
       "_id": "cd0000000000000000000006",
-      "imageUrl": "/assets/brochure/face%20and%20biometric%20.png",
+      "imageUrl": "/assets/products/biometrics.webp",
       "active": true,
       "category": "attendance-pos",
       "name": {
@@ -238,7 +238,7 @@
     },
     {
       "_id": "cd0000000000000000000007",
-      "imageUrl": "/assets/brochure/POS%20billing%20machine%20.png",
+      "imageUrl": "/assets/products/point-of-sale.webp",
       "active": true,
       "category": "attendance-pos",
       "name": {
@@ -253,7 +253,7 @@
     },
     {
       "_id": "cd0000000000000000000008",
-      "imageUrl": "https://images.pexels.com/photos/4449786/pexels-photo-4449786.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "imageUrl": "/assets/products/silver-printer.webp",
       "active": true,
       "category": "attendance-pos",
       "name": {
@@ -268,7 +268,7 @@
     },
     {
       "_id": "cd0000000000000000000009",
-      "imageUrl": "https://images.pexels.com/photos/3570244/pexels-photo-3570244.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "imageUrl": "/assets/products/billing-printer.webp",
       "active": true,
       "category": "attendance-pos",
       "name": {
@@ -283,7 +283,7 @@
     },
     {
       "_id": "cd0000000000000000000010",
-      "imageUrl": "https://images.pexels.com/photos/12935090/pexels-photo-12935090.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "imageUrl": "/assets/products/thermal-roll.webp",
       "active": true,
       "category": "attendance-pos",
       "name": {
@@ -298,7 +298,7 @@
     },
     {
       "_id": "cd0000000000000000000011",
-      "imageUrl": "/assets/brochure/smart%20door%20lock%20.png",
+      "imageUrl": "/assets/products/smart-lock.webp",
       "active": true,
       "category": "access-communication",
       "name": {
@@ -313,7 +313,7 @@
     },
     {
       "_id": "cd0000000000000000000012",
-      "imageUrl": "https://images.pexels.com/photos/13007861/pexels-photo-13007861.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "imageUrl": "/assets/products/video-door-phone.webp",
       "active": true,
       "category": "access-communication",
       "name": {
@@ -328,7 +328,7 @@
     },
     {
       "_id": "cd0000000000000000000013",
-      "imageUrl": "https://images.pexels.com/photos/22710744/pexels-photo-22710744.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "imageUrl": "/assets/products/office-intercom.webp",
       "active": true,
       "category": "access-communication",
       "name": {
@@ -343,7 +343,7 @@
     },
     {
       "_id": "cd0000000000000000000014",
-      "imageUrl": "/assets/brochure/access-communication.png",
+      "imageUrl": "/assets/products/radios.webp",
       "active": true,
       "category": "access-communication",
       "name": {
@@ -358,7 +358,7 @@
     },
     {
       "_id": "cd0000000000000000000015",
-      "imageUrl": "/assets/brochure/home-audio-cinema-gaming.png",
+      "imageUrl": "/assets/products/home-cinema.webp",
       "active": true,
       "category": "audio-gaming",
       "name": {
@@ -373,7 +373,7 @@
     },
     {
       "_id": "cd0000000000000000000016",
-      "imageUrl": "/assets/brochure/gamining.jpg",
+      "imageUrl": "/assets/products/gaming.webp",
       "active": true,
       "category": "audio-gaming",
       "name": {
@@ -388,7 +388,7 @@
     },
     {
       "_id": "cd0000000000000000000017",
-      "imageUrl": "/assets/brochure/Asset%20Services.png",
+      "imageUrl": "/assets/products/equipment-rental.webp",
       "active": true,
       "category": "asset-services",
       "name": {
@@ -403,7 +403,7 @@
     },
     {
       "_id": "cd0000000000000000000018",
-      "imageUrl": "https://images.pexels.com/photos/31580848/pexels-photo-31580848.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "imageUrl": "/assets/products/maintenance.webp",
       "active": true,
       "category": "asset-services",
       "name": {
@@ -418,7 +418,7 @@
     },
     {
       "_id": "cd0000000000000000000019",
-      "imageUrl": "https://images.pexels.com/photos/35812856/pexels-photo-35812856.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "imageUrl": "/assets/products/e-waste.webp",
       "active": true,
       "category": "asset-services",
       "name": {
@@ -435,7 +435,7 @@
   "gallery": [
     {
       "_id": "ea0000000000000000000001",
-      "imageUrl": "/assets/brochure/Smart%20Home%20Security%20System.png",
+      "imageUrl": "/assets/security-hero.webp",
       "active": true,
       "title": {
         "en": "Security systems and technology solutions",
@@ -449,7 +449,7 @@
     },
     {
       "_id": "ea0000000000000000000002",
-      "imageUrl": "/assets/brochure/fire-safety.png",
+      "imageUrl": "/assets/fire-hero.webp",
       "active": true,
       "title": {
         "en": "Fire and safety technology",
@@ -463,7 +463,7 @@
     },
     {
       "_id": "ea0000000000000000000003",
-      "imageUrl": "/assets/brochure/fire%20and%20safety.jpeg",
+      "imageUrl": "/assets/products/fire-panel.webp",
       "active": true,
       "title": {
         "en": "Fire safety equipment",
@@ -477,7 +477,7 @@
     },
     {
       "_id": "ea0000000000000000000004",
-      "imageUrl": "/assets/brochure/networking-servers.png",
+      "imageUrl": "/assets/products/servers.webp",
       "active": true,
       "title": {
         "en": "Networking and servers",
@@ -491,7 +491,7 @@
     },
     {
       "_id": "ea0000000000000000000005",
-      "imageUrl": "/assets/brochure/License%20Software.jpg",
+      "imageUrl": "/assets/products/software.webp",
       "active": true,
       "title": {
         "en": "Licensed software",
@@ -505,7 +505,7 @@
     },
     {
       "_id": "ea0000000000000000000006",
-      "imageUrl": "/assets/brochure/Smart%20Interactive%20Panel%20.png",
+      "imageUrl": "/assets/products/interactive-panel.webp",
       "active": true,
       "title": {
         "en": "Smart interactive panel",
@@ -519,7 +519,7 @@
     },
     {
       "_id": "ea0000000000000000000007",
-      "imageUrl": "/assets/brochure/Attendance%20System%20.png",
+      "imageUrl": "/assets/products/attendance.webp",
       "active": true,
       "title": {
         "en": "Attendance system",
@@ -533,7 +533,7 @@
     },
     {
       "_id": "ea0000000000000000000008",
-      "imageUrl": "/assets/brochure/face%20and%20biometric%20.png",
+      "imageUrl": "/assets/products/biometrics.webp",
       "active": true,
       "title": {
         "en": "Face and biometric attendance system",
@@ -547,7 +547,7 @@
     },
     {
       "_id": "ea0000000000000000000009",
-      "imageUrl": "/assets/brochure/POS%20billing%20machine%20.png",
+      "imageUrl": "/assets/products/point-of-sale.webp",
       "active": true,
       "title": {
         "en": "POS billing machine",
@@ -561,7 +561,7 @@
     },
     {
       "_id": "ea0000000000000000000010",
-      "imageUrl": "/assets/brochure/smart%20door%20lock%20.png",
+      "imageUrl": "/assets/products/smart-lock.webp",
       "active": true,
       "title": {
         "en": "Smart door lock",
@@ -575,7 +575,7 @@
     },
     {
       "_id": "ea0000000000000000000011",
-      "imageUrl": "/assets/brochure/access-communication.png",
+      "imageUrl": "/assets/products/radios.webp",
       "active": true,
       "title": {
         "en": "Access and communication products",
@@ -589,7 +589,7 @@
     },
     {
       "_id": "ea0000000000000000000012",
-      "imageUrl": "/assets/brochure/home-audio-cinema-gaming.png",
+      "imageUrl": "/assets/products/home-cinema.webp",
       "active": true,
       "title": {
         "en": "Home audio, cinema and gaming",
@@ -603,7 +603,7 @@
     },
     {
       "_id": "ea0000000000000000000013",
-      "imageUrl": "/assets/brochure/gamining.jpg",
+      "imageUrl": "/assets/products/gaming.webp",
       "active": true,
       "title": {
         "en": "Gaming and graphics computers",
@@ -617,7 +617,7 @@
     },
     {
       "_id": "ea0000000000000000000014",
-      "imageUrl": "/assets/brochure/Asset%20Services.png",
+      "imageUrl": "/assets/products/equipment-rental.webp",
       "active": true,
       "title": {
         "en": "Asset services",

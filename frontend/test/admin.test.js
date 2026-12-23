@@ -34,7 +34,7 @@ before(async () => {
     Object.defineProperty(globalThis, key, { value: window[key], configurable: true })
   }
   window.scrollTo = () => {}
-  window.matchMedia = () => ({ matches: true, addListener() {}, removeListener() {} })
+  window.matchMedia = () => ({ matches: true, addEventListener() {}, removeEventListener() {} })
   globalThis.IntersectionObserver = window.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} }
   window.HTMLDialogElement.prototype.showModal = function () { this.open = true }
   window.HTMLDialogElement.prototype.close = function () { this.open = false }
@@ -233,4 +233,79 @@ test('header navigation scrolls to each section, including repeat clicks and lin
   for (const id of ['contact', 'about', 'gallery', 'business', 'products', 'home']) await navigateTo(id)
   reduced = true
   await navigateTo('business')
+})
+
+test('the compact menu dismisses on Escape and outside interaction', async () => {
+  window.history.pushState(null, '', '/')
+  window.dispatchEvent(new window.PopStateEvent('popstate'))
+  await until(() => find('#primary-nav'))
+  const toggle = find('button[aria-controls="primary-nav"]')
+  toggle.click()
+  await until(() => toggle.getAttribute('aria-expanded') === 'true')
+  find('#primary-nav a').focus()
+  document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape' }))
+  await until(() => toggle.getAttribute('aria-expanded') === 'false')
+  assert.equal(document.activeElement, toggle)
+
+  toggle.click()
+  await until(() => toggle.getAttribute('aria-expanded') === 'true')
+  find('main').dispatchEvent(new window.Event('pointerdown', { bubbles: true }))
+  await until(() => toggle.getAttribute('aria-expanded') === 'false')
+})
+
+test('the compact catalogue picker and category buttons share a filter and product details', async () => {
+  records.products = [product, { ...product, _id: '108', category: 'networking', name: { en: 'Router' } }]
+  document.dispatchEvent(new window.Event('visibilitychange'))
+  window.history.pushState(null, '', '/products')
+  window.dispatchEvent(new window.PopStateEvent('popstate'))
+  await until(() => find('main select option[value="networking"]'))
+  const picker = find('main select')
+  picker.value = 'networking'
+  picker.dispatchEvent(new window.Event('change', { bubbles: true }))
+  await until(() => document.querySelectorAll('article').length === 1)
+  assert.equal(find('main button[aria-pressed=true]').textContent, 'Networking')
+  find('article button').click()
+  await until(() => find('dialog[open]'))
+  assert.equal(find('#product-title').textContent, 'Router')
+  find('dialog button').click()
+  await until(() => !find('dialog'))
+  find('main button[aria-pressed=false]').click()
+  await until(() => picker.value === 'all')
+  assert.equal(document.querySelectorAll('article').length, 2)
+})
+
+test('visitors can choose a solution, browse images, and open featured product details', async () => {
+  records['business-areas'] = [area, { ...area, _id: '201', name: { en: 'Network' }, slug: 'networking', description: { en: 'Switches and routers' } }]
+  records.gallery = [photo, { ...photo, _id: '202', title: { en: 'Workshop' } }]
+  records['hero-banners'] = []
+  records.products = [product]
+  document.dispatchEvent(new window.Event('visibilitychange'))
+  window.history.pushState(null, '', '/')
+  window.dispatchEvent(new window.PopStateEvent('popstate'))
+  await until(() => find('#networking button') && find('#home .slide-number select'))
+
+  const selection = find('#home .slide-number select')
+  selection.value = '1'
+  selection.dispatchEvent(new window.Event('change', { bubbles: true }))
+  await until(() => find('#home h1').textContent === 'Workshop')
+  find('#networking button').click()
+  await until(() => find('#networking button').getAttribute('aria-expanded') === 'true')
+  assert.equal(find('#cameras .solution-detail').hidden, true)
+  assert.equal(find('#networking .solution-detail p').textContent, 'Switches and routers')
+  find('#networking button').click()
+  await until(() => find('#networking .solution-detail').hidden)
+
+  find('#gallery-images button').click()
+  await until(() => find('dialog[open] #photo-caption'))
+  find('dialog').dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }))
+  await until(() => find('#photo-caption').textContent === 'Workshop')
+  find('button[aria-label="Next image"]').click()
+  await until(() => find('#photo-caption').textContent === 'Showroom')
+  find('dialog button[aria-label="Close"]').click()
+  await until(() => !find('dialog'))
+  find('#products article button').click()
+  await until(() => find('dialog[open] #product-title'))
+  assert.equal(find('#product-title').textContent, product.name.en)
+  find('dialog button[aria-label="Close"]').click()
+  await until(() => !find('dialog'))
 })

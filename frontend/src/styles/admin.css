@@ -9,7 +9,8 @@
   min-height: 100dvh;
   background: var(--pale);
   color: var(--ink);
-  font: 14px/1.5 "Segoe UI", "Noto Sans Devanagari", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
 }
 .adm-shell :where(button, a, select, input[type=checkbox]) { cursor: pointer }
 .adm-shell :where(button, input, select, textarea):disabled { cursor: default; opacity: .55 }
@@ -206,6 +207,10 @@
   .adm-stat-icon { width: 32px; height: 32px }
 }
 @media (max-width: 1080px) {
+  .adm-search, .adm-toolbar select, .adm-field input, .adm-field textarea, .adm-media .adm-input, .adm-field select { font-size: 16px }
+  .adm-icon { width: 44px; height: 44px }
+  .adm-btn { min-height: 44px }
+  .adm-phone button { margin-bottom: 0 }
   .adm-mobile { display: inline-flex }
   .adm-sidebar { transform: translateX(-100%); visibility: hidden }
   .nav-open .adm-sidebar { transform: none; visibility: visible }
@@ -258,4 +263,15 @@
   .adm-paging .adm-btn { padding: 7px; font-size: 12px }
   .adm-message-head { flex-wrap: wrap; gap: 4px }
   .adm-message-head small { width: 100% }
+}
+@media (max-width: 420px) {
+  .adm-toolbar select { flex-basis: 100% }
+  .adm-visit { padding: 12px 0; border: none }
+  .adm-visit svg { display: none }
+  .adm-shell footer { flex-wrap: wrap }
+  .adm-shell footer .adm-btn { padding-inline: 10px }
+}
+@media (max-height: 450px) {
+  .adm-modal header, .adm-shell footer { position: static; padding-block: 8px }
+  .adm-banner-preview { position: static }
 }
