@@ -40,7 +40,7 @@ export default function Header() {
       <div className="site-container flex h-full items-center gap-1 sm:gap-3 lg:gap-5">
         <Link className="wordmark" to="/#home" onClick={() => setOpen(false)} aria-label="Trinord Private Limited homepage">
           <img src="/assets/trinord-logo.png" alt="" />
-          <span>TRINORD <small>PRIVATE LIMITED</small><sup aria-hidden="true">®</sup></span>
+          <span>TRINORD<sup aria-hidden="true">®</sup><small>PRIVATE LIMITED</small></span>
         </Link>
         <a className="whatsapp-shortcut grid size-11 shrink-0 place-items-center rounded-full bg-[#25d366] text-white lg:order-last min-[1360px]:fixed min-[1360px]:right-[22px] min-[1360px]:bottom-[22px] min-[1360px]:size-14 min-[1360px]:shadow-lg" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp" onClick={() => setOpen(false)}>
           <MessageCircle />
