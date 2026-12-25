@@ -72,19 +72,45 @@ const collections = [
 
 for (const [path, Model, translations, fields] of collections) {
   // Brochure entries keep stable IDs. Store only edits, removals and new items in MongoDB.
-  const defaults = catalogue[path] || []
+  const defaults = path === 'hero-banners'
+    ? [
+      ...(catalogue[path] || []),
+      ...(catalogue.gallery || []).map((image, index) => ({
+        _id: image._id,
+        imageUrl: image.imageUrl,
+        active: image.active,
+        title: image.title,
+        description: image.description,
+        buttonLabel: { en: 'Explore solutions', mr: 'उपाय पहा' },
+        kind: 'advertisement',
+        layout: 'overlay',
+        linkUrl: '#contact',
+        position: (catalogue[path]?.length || 0) + index + 1,
+        startsAt: null,
+        endsAt: null,
+      })),
+    ]
+    : catalogue[path] || []
   const originals = new Map(defaults.map(item => [item._id, item]))
   async function list(publicOnly = false) {
     if (Model === HeroBanner) {
       const now = new Date()
-      const filter = publicOnly ? {
-        active: true,
-        $and: [
-          { $or: [{ startsAt: null }, { startsAt: { $lte: now } }] },
-          { $or: [{ endsAt: null }, { endsAt: { $gt: now } }] },
-        ],
-      } : {}
-      return Model.find(filter).sort({ position: 1, createdAt: -1, _id: -1 }).lean()
+      const saved = await Model.find().sort({ position: 1, createdAt: -1, _id: -1 }).lean()
+      const overrides = new Map(saved.map(item => [String(item._id), item]))
+      const rows = [
+        ...saved.filter(item => !originals.has(String(item._id))),
+        ...defaults.map(item => overrides.get(item._id) || item),
+      ]
+        .filter(item => !item.deleted && (!publicOnly || (
+          item.active &&
+          (!item.startsAt || new Date(item.startsAt) <= now) &&
+          (!item.endsAt || new Date(item.endsAt) > now)
+        )))
+        .sort((a, b) => a.position - b.position || Date.parse(b.createdAt || 0) - Date.parse(a.createdAt || 0) || String(a._id).localeCompare(String(b._id)))
+      const publishedCampaigns = publicOnly
+        ? rows.filter(item => !originals.has(String(item._id)))
+        : []
+      return publishedCampaigns.length ? publishedCampaigns : rows
     }
     const saved = await Model.find().sort({ createdAt: -1, _id: -1 }).lean()
     const overrides = new Map(saved.map(item => [String(item._id), item]))

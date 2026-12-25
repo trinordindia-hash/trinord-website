@@ -3,7 +3,8 @@ import { useLanguage } from '../../hooks/useLanguage'
 import PageHero from '../../components/common/PageHero'
 import ContactCTA from '../../components/common/ContactCTA'
 import SafeImage from '../../components/common/SafeImage'
-import { companyProfile } from '../../data/company'
+import { companyProfile, companyStats } from '../../data/company'
+import { translations } from '../../translations'
 
 export default function About() {
   useEffect(() => { document.title = 'About Us | TRINORD PVT. LTD.' }, [])
@@ -37,7 +38,9 @@ export default function About() {
             <SafeImage src="/assets/brochure/Smart%20Home%20Security%20System.png" alt="Trinord brochure security page" />
             <div>
               <p className="mb-4 max-w-[680px] leading-[1.75] text-[#5d6b78]">The brochure presents TRINORD PVT. LTD. alongside the Government e-Marketplace (GeM).</p>
-              <p className="max-w-[680px] leading-[1.75] text-[#5d6b78]">The brochure states 10+ years market stand, 25+ corporate partners and 1000+ satisfied clients.</p>
+              <p className="max-w-[680px] leading-[1.75] text-[#5d6b78]">
+                {companyStats.map(stat => `${stat.value.toLocaleString('en-IN')}+ ${translations[language][stat.label]}`).join(' · ')}
+              </p>
             </div>
           </div>
         </div>

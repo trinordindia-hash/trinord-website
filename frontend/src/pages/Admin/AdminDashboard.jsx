@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, BriefcaseBusiness, CheckCircle2, Images, Inbox, Package, Plus, RefreshCw } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BriefcaseBusiness, CheckCircle2, Images, Inbox, Megaphone, Package, Plus, RefreshCw } from 'lucide-react'
 import AdminLayout from '../../layouts/AdminLayout'
 import { adminRequest, tokenKey } from '../../services/api'
 import { siteSettings } from '../../data/siteSettings'
@@ -23,6 +23,7 @@ function Overview({ data, refresh, refreshing }) {
       <Heading title="Dashboard" subtitle="Published content and the latest customer enquiries.">
         <div className="adm-actions">
           <button className="adm-btn" onClick={refresh} disabled={refreshing}><RefreshCw className={refreshing ? 'adm-spin' : ''} />Refresh</button>
+          <Link className="adm-btn" to="/admin#banners"><Megaphone />Manage hero banners</Link>
           <Link className="adm-btn primary" to="/admin#products/new"><Plus />Add product</Link>
         </div>
       </Heading>

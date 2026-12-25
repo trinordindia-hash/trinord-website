@@ -629,5 +629,122 @@
       },
       "category": "Brochure"
     }
+  ],
+  "hero-banners": [
+    {
+      "_id": "eb0000000000000000000001",
+      "imageUrl": "/assets/sectors/electronics.webp",
+      "active": true,
+      "title": {
+        "en": "Electronics & electrical supplies",
+        "mr": "इलेक्ट्रॉनिक्स आणि विद्युत साहित्य"
+      },
+      "description": {
+        "en": "Choose lighting, switches and smart devices for your home or workplace.",
+        "mr": "घरासाठी किंवा कार्यालयासाठी दिवे, स्विच आणि स्मार्ट उपकरणे निवडा."
+      },
+      "buttonLabel": {
+        "en": "Explore solutions",
+        "mr": "उपाय पहा"
+      },
+      "kind": "advertisement",
+      "layout": "overlay",
+      "linkUrl": "#contact",
+      "position": 1,
+      "startsAt": null,
+      "endsAt": null
+    },
+    {
+      "_id": "eb0000000000000000000002",
+      "imageUrl": "/assets/sectors/furniture.webp",
+      "active": true,
+      "title": {
+        "en": "Furniture & furnishings",
+        "mr": "फर्निचर आणि सजावटीचे साहित्य"
+      },
+      "description": {
+        "en": "Find desks and chairs for your office, along with curtains, cushions and rugs for your home.",
+        "mr": "कार्यालयासाठी टेबल आणि खुर्च्या, तर घरासाठी पडदे, कुशन आणि गालिचे निवडा."
+      },
+      "buttonLabel": {
+        "en": "Explore solutions",
+        "mr": "उपाय पहा"
+      },
+      "kind": "advertisement",
+      "layout": "overlay",
+      "linkUrl": "#contact",
+      "position": 2,
+      "startsAt": null,
+      "endsAt": null
+    },
+    {
+      "_id": "eb0000000000000000000003",
+      "imageUrl": "/assets/sectors/stationery.webp",
+      "active": true,
+      "title": {
+        "en": "School & office stationery",
+        "mr": "शालेय आणि कार्यालयीन लेखनसाहित्य"
+      },
+      "description": {
+        "en": "Stock up on notebooks and art supplies for class, or pens, folders and files for the office.",
+        "mr": "वर्गासाठी वह्या आणि चित्रकलेचे साहित्य, तर कार्यालयासाठी पेन, फोल्डर आणि फाइल्स घ्या."
+      },
+      "buttonLabel": {
+        "en": "Explore solutions",
+        "mr": "उपाय पहा"
+      },
+      "kind": "advertisement",
+      "layout": "overlay",
+      "linkUrl": "#contact",
+      "position": 3,
+      "startsAt": null,
+      "endsAt": null
+    },
+    {
+      "_id": "eb0000000000000000000004",
+      "imageUrl": "/assets/sectors/textiles.webp",
+      "active": true,
+      "title": {
+        "en": "Textiles & garments",
+        "mr": "कापड आणि तयार कपडे"
+      },
+      "description": {
+        "en": "Explore fabrics by colour, print and texture, or choose ready-to-wear garments.",
+        "mr": "रंग, नक्षी आणि पोत पाहून कापड निवडा किंवा तयार कपड्यांचे पर्याय जाणून घ्या."
+      },
+      "buttonLabel": {
+        "en": "Explore solutions",
+        "mr": "उपाय पहा"
+      },
+      "kind": "advertisement",
+      "layout": "overlay",
+      "linkUrl": "#contact",
+      "position": 4,
+      "startsAt": null,
+      "endsAt": null
+    },
+    {
+      "_id": "eb0000000000000000000005",
+      "imageUrl": "/assets/sectors/lifestyle.webp",
+      "active": true,
+      "title": {
+        "en": "Lifestyle & office accessories",
+        "mr": "जीवनशैली आणि कार्यालयीन वस्तू"
+      },
+      "description": {
+        "en": "Pack for the commute or organise your desk with laptop bags, travel mugs, planners and desk organisers.",
+        "mr": "रोजच्या प्रवासासाठी लॅपटॉप बॅग आणि ट्रॅव्हल मग, तर कामाच्या टेबलासाठी प्लॅनर आणि डेस्क ऑर्गनायझर निवडा."
+      },
+      "buttonLabel": {
+        "en": "Explore solutions",
+        "mr": "उपाय पहा"
+      },
+      "kind": "advertisement",
+      "layout": "overlay",
+      "linkUrl": "#contact",
+      "position": 5,
+      "startsAt": null,
+      "endsAt": null
+    }
   ]
 }

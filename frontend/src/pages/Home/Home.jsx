@@ -26,12 +26,12 @@ const partners = [
 const statIcons = [Award, Handshake, UsersRound]
 
 const benefits = [
-  { icon: Boxes, en: ['One catalogue', 'Compare security cameras, networks and workplace equipment in one place.'],
-    mr: ['एकत्रित कॅटलॉग', 'सुरक्षा कॅमेरे, नेटवर्क आणि कार्यालयीन उपकरणांची एकाच ठिकाणी तुलना करा.'] },
-  { icon: Headset, en: ['Direct support', 'Ask about a specific product by phone or start a conversation on WhatsApp.'],
-    mr: ['थेट मदत', 'विशिष्ट उत्पादनाविषयी फोनवर किंवा WhatsApp वर चौकशी करा.'] },
-  { icon: Settings2, en: ['Equipment services', 'Explore rentals, annual maintenance contracts and e-waste collection.'],
-    mr: ['उपकरण सेवा', 'भाडेतत्त्वावरील उपकरणे, वार्षिक देखभाल करार आणि ई-कचरा संकलन सेवा जाणून घ्या.'] },
+  { icon: Boxes, en: ['One list for the whole room', 'Opening a classroom? Put the interactive panel, desks and notebooks on the same shopping list. We can help with all three.'],
+    mr: ['संपूर्ण वर्गासाठी एकच यादी', 'नवीन वर्ग सुरू करत आहात? बाकांपासून इंटरॅक्टिव्ह पॅनल आणि प्रत्येक विद्यार्थ्याच्या वहीपर्यंत सगळ्यांची एकच यादी आम्हाला पाठवा.'] },
+  { icon: Headset, en: ['Start with a photo', 'Matching a fabric or replacing a switch? Send a photo on WhatsApp so our team can help you compare options.'],
+    mr: ['फोटो पाठवून सुरुवात करा', 'कापडाशी जुळणारा रंग हवा आहे किंवा स्विच बदलायचा आहे? WhatsApp वर फोटो पाठवा. योग्य पर्यायांची तुलना करण्यासाठी आम्ही मदत करू.'] },
+  { icon: Settings2, en: ['Rent, maintain or recycle', 'Rent equipment for a short project, arrange annual maintenance or ask us to collect electronics you no longer use.'],
+    mr: ['गरजेनुसार उपकरण सेवा', 'कमी कालावधीच्या कामासाठी उपकरणे भाड्याने घ्या, वार्षिक देखभाल करार करा किंवा जुनी इलेक्ट्रॉनिक उपकरणे संकलनासाठी द्या.'] },
 ]
 
 function CountUp({ value }) {
@@ -62,7 +62,18 @@ export default function Home() {
   return (
     <>
       <Showcase />
-      <section className="stat-band" aria-label={t.companyStats}>
+      <section className="site-section benefits">
+        <div className="site-container">
+          <div className="eyebrow">{en ? 'Our approach' : 'आमचा दृष्टिकोन'}</div>
+          <h2 className="section-heading">{t.why}</h2>
+          <div className="benefit-list">
+            {benefits.map(({ icon: Icon, [language]: [title, copy] }) => (
+              <div key={title}><Icon aria-hidden="true" /><h3>{title}</h3><p>{copy}</p></div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <div className="stat-band" role="group" aria-label={t.companyStats}>
         <div className="site-container">
           {companyStats.map((stat, index) => {
             const Icon = statIcons[index]
@@ -72,20 +83,15 @@ export default function Home() {
             </div>
           })}
         </div>
-      </section>
-
-      <FeaturedProducts />
-      <Solutions />
-      <MediaGallery />
-
-      <section id="about" className="site-section">
-        <div className="site-container company-profile">
+      </div>
+      <section id="about">
+        <div className="site-container site-section company-profile">
           <div className="company-photo">
             <SafeImage src="/assets/office.webp" alt={en ? 'Trinord premises' : 'ट्रिनॉर्ड कार्यालय'} />
           </div>
           <div>
             <div className="eyebrow">{en ? 'About Trinord' : 'ट्रिनॉर्ड बद्दल'}</div>
-            <h2 className="section-heading">{en ? 'Technology and security solutions' : 'तंत्रज्ञान आणि सुरक्षा समाधान'}</h2>
+            <h2 className="section-heading">{en ? 'For homes, schools and workplaces' : 'घर, शाळा आणि कार्यालयांसाठी'}</h2>
             <p>{localize(settings.companyIntroduction, language)}</p>
             {['vision', 'mission'].map(key => localize(settings[key], language) && (
               <div key={key} className="profile-note">
@@ -98,17 +104,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="site-section benefits">
-        <div className="site-container">
-          <div className="eyebrow">{en ? 'Our approach' : 'आमचा दृष्टिकोन'}</div>
-          <h2 className="section-heading">{t.why}</h2>
-          <div className="benefit-list">
-            {benefits.map(({ icon: Icon, [language]: [title, copy] }) => (
-              <div key={title}><Icon aria-hidden="true" /><h3>{title}</h3><p>{copy}</p></div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Solutions />
+      <FeaturedProducts />
+      <MediaGallery />
 
       <Contact />
       <section className="partners" aria-labelledby="partners-heading">

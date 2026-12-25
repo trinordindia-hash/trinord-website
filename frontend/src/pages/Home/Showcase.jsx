@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'framer-motion'
-import { ArrowLeft, ArrowRight, ChevronDown, Pause, Phone, Play } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronDown, MessageCircle, Pause, Phone, Play } from 'lucide-react'
 import HeroBanner from '../../components/common/HeroBanner'
+import WhatsAppButton from '../../components/common/WhatsAppButton'
+import { heroSectors } from '../../data/heroSectors'
 import { useLanguage } from '../../hooks/useLanguage'
 import { useSiteContent } from '../../hooks/useSiteContent'
 import { translations } from '../../translations'
@@ -27,7 +29,7 @@ export default function Showcase() {
   const { language } = useLanguage()
   const t = translations[language]
   const { solutions, products, galleryImages, settings, banners } = useSiteContent()
-  const slides = banners.length ? banners : galleryImages
+  const slides = banners.length ? banners : [...heroSectors, ...galleryImages]
   const carousel = useRef(null)
   const visible = useInView(carousel)
   const [index, setIndex] = useState(0)
@@ -35,9 +37,10 @@ export default function Showcase() {
   const touchStart = useRef(null)
   const total = slides.length
   const active = index % (total || 1)
-  const slide = slides[active] || { en: 'TRINORD PVT. LTD.', mr: 'TRINORD PVT. LTD.' }
+  const slide = slides[active]
+  const isSector = heroSectors.includes(slide)
   const image = banners.length ? slide.image : backdrop(slide)
-  const description = localize(settings.homeContent, language) || slide.description?.[language]
+  const description = (!isSector && localize(settings.homeContent, language)) || slide.description?.[language]
     || solutions.find(area => area.image === slide.image)?.[language].description
     || products.find(product => product.image === slide.image)?.[language].description
     || localize(settings.companyIntroduction, language)
@@ -72,7 +75,7 @@ export default function Showcase() {
     >
       {banners.length ? <HeroBanner key={slide.id} banner={slide} language={language} /> : (
         <div className="showcase-stage">
-          {image && <img className={`showcase-photo${image === cameraPhoto ? ' camera' : image === firePhoto ? ' fire' : ''}`} key={image} src={image} alt="" fetchPriority="high" />}
+          {image && <img className={`showcase-photo${isSector ? ' sector' : image === cameraPhoto ? ' camera' : image === firePhoto ? ' fire' : ''}`} key={image} src={image} alt="" fetchPriority="high" />}
           <div className="site-container showcase-copy">
             <div className="eyebrow">Trinord Pvt. Ltd.</div>
             <div key={slide.id} className="slide-intro" aria-live={paused ? 'polite' : 'off'}>
@@ -80,7 +83,9 @@ export default function Showcase() {
               <p>{description}</p>
             </div>
             <div className="hero-actions">
-              <a className="action action-orange" href="#business">{t.explore}<ArrowRight size={19} /></a>
+              {isSector
+                ? <WhatsAppButton className="action action-orange" product={slide[language]}><MessageCircle size={19} />WhatsApp</WhatsAppButton>
+                : <a className="action action-orange" href="#business">{t.explore}<ArrowRight size={19} /></a>}
               <a className="action action-outline" href="#contact"><Phone size={17} />{t.contact}</a>
             </div>
           </div>

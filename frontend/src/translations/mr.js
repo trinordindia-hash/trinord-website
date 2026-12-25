@@ -1,5 +1,5 @@
 export default {
-  nav: ['मुख्यपृष्ठ', 'उत्पादने', 'आमचा व्यवसाय', 'गॅलरी', 'आमच्याबद्दल', 'संपर्क'],
+  nav: ['मुख्यपृष्ठ', 'आमच्याबद्दल', 'आमचा व्यवसाय', 'उत्पादने', 'गॅलरी', 'संपर्क'],
   explore: 'आमचा व्यवसाय जाणून घ्या',
   contact: 'संपर्क साधा',
   heroCarousel: 'व्यवसायाची चित्रे',
@@ -8,12 +8,12 @@ export default {
   nextSlide: 'पुढील स्लाइड',
   goToSlide: 'स्लाइडवर जा',
   companyStats: 'कंपनीची माहिती',
-  yearsMarketStand: 'बाजारपेठेतील वर्षे',
+  yearsMarketStand: 'वर्षांचा अनुभव',
   corporatePartners: 'कॉर्पोरेट भागीदार',
   satisfiedClients: 'समाधानी ग्राहक',
   viewDetails: 'अधिक तपशील',
   enquire: 'WhatsApp वर चौकशी करा',
   learnMore: 'अधिक जाणून घ्या',
   featured: 'प्रमुख उत्पादने',
-  why: 'Trinord निवडण्याची कारणे',
+  why: 'ट्रिनॉर्ड का निवडावे?',
 }

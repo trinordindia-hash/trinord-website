@@ -53,20 +53,55 @@ test('banners require an image, a safe link, a valid order and a valid schedule'
   }
 })
 
-test('public rotation includes published banners from their start until just before their end', async t => {
+test('default homepage slides are available to edit and remain in the public rotation', async t => {
   const find = t.mock.method(HeroBanner.collection, 'find', () => ({ toArray: async () => [] }))
-  assert.equal((await fetch(url + '/public/hero-banners')).status, 200)
-  const [filter, options] = find.mock.calls[0].arguments
-  const now = filter.$and[0].$or[1].startsAt.$lte
-  assert.ok(now instanceof Date)
-  assert.deepEqual(filter, {
-    active: true,
-    $and: [
-      { $or: [{ startsAt: null }, { startsAt: { $lte: now } }] },
-      { $or: [{ endsAt: null }, { endsAt: { $gt: now } }] },
-    ],
-  })
-  assert.deepEqual(options.sort, { position: 1, createdAt: -1, _id: -1 })
-  assert.equal((await fetch(url + '/hero-banners', { headers })).status, 200)
+  const adminResponse = await fetch(url + '/hero-banners', { headers })
+  assert.equal(adminResponse.status, 200)
+  const adminRows = await adminResponse.json()
+  assert.equal(adminRows.length, 19)
+  assert.equal(adminRows[0].title.en, 'Electronics & electrical supplies')
+  assert.equal(adminRows[4].title.en, 'Lifestyle & office accessories')
+  assert.equal(adminRows[5].title.en, 'Security systems and technology solutions')
+
+  const publicResponse = await fetch(url + '/public/hero-banners')
+  assert.equal(publicResponse.status, 200)
+  const publicRows = await publicResponse.json()
+  assert.deepEqual(publicRows.map(item => item._id), adminRows.map(item => item._id))
+  assert.deepEqual(find.mock.calls[0].arguments[0], {})
   assert.deepEqual(find.mock.calls[1].arguments[0], {})
+})
+
+test('active campaigns replace the built-in slideshow only while scheduled', async t => {
+  const now = Date.now()
+  const campaigns = [
+    {
+      _id: '000000000000000000000123',
+      title: { en: 'Summer deal' },
+      active: true,
+      position: 1,
+      startsAt: new Date(now - 60_000),
+      endsAt: new Date(now + 60_000),
+    },
+    {
+      _id: '000000000000000000000124',
+      title: { en: 'Future deal' },
+      active: true,
+      position: 2,
+      startsAt: new Date(now + 60_000),
+      endsAt: null,
+    },
+    {
+      _id: '000000000000000000000125',
+      title: { en: 'Expired deal' },
+      active: true,
+      position: 3,
+      startsAt: null,
+      endsAt: new Date(now - 60_000),
+    },
+  ]
+  t.mock.method(HeroBanner.collection, 'find', () => ({ toArray: async () => campaigns }))
+
+  const response = await fetch(url + '/public/hero-banners')
+  assert.equal(response.status, 200)
+  assert.deepEqual((await response.json()).map(item => item.title.en), ['Summer deal'])
 })

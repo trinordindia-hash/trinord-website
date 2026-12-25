@@ -1,5 +1,5 @@
 export default {
-  nav: ['Home', 'Products', 'Solutions', 'Gallery', 'About Us', 'Contact Us'],
+  nav: ['Home', 'About Us', 'Solutions', 'Products', 'Gallery', 'Contact Us'],
   explore: 'Explore solutions',
   contact: 'Contact us',
   heroCarousel: 'Business image highlights',
@@ -15,5 +15,5 @@ export default {
   enquire: 'Enquire on WhatsApp',
   learnMore: 'Learn more',
   featured: 'Featured products',
-  why: 'Why choose Trinord?',
+  why: 'Why Trinord?',
 }

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, Eye, EyeOff, Megaphone, Pencil, Plus, Trash2 } from 'lucide-react'
 import HeroBanner from '../../components/common/HeroBanner'
+import { heroSectors } from '../../data/heroSectors'
 import { adminRequest } from '../../services/api'
 import { Alert, ConfirmDelete, Heading, ImageField, ImagePreview, Loading, PreviewLink, SaveButton, TranslatedFields } from './shared'
 
@@ -164,7 +165,7 @@ export default function HeroBanners({ selected, gallery, notify }) {
     : <Loading />
   const editing = items.find(item => item._id === selected)
   const live = items.filter(item => status(item, now) === 'Live')
-  const fallback = gallery.find(item => item.active)
+  const galleryCount = gallery.filter(item => item.active).length
 
   function update(saved) {
     const rows = [saved, ...items.filter(item => item._id !== saved._id)]
@@ -198,9 +199,9 @@ export default function HeroBanners({ selected, gallery, notify }) {
       </Heading>
       <Alert>{error || (selected && 'Banner not found.')}</Alert>
       {!live.length && <div className="adm-card adm-banner-fallback">
-        {fallback ? <div className="adm-thumb"><ImagePreview src={fallback.imageUrl} /></div> : <Megaphone size={30} />}
-        <div><h2>{fallback ? 'Gallery slideshow is live' : 'No live banners'}</h2>
-          <p>Published banners replace the gallery slideshow during their scheduled times. The gallery section stays unchanged.</p>
+        <div className="adm-thumb"><ImagePreview src={heroSectors[0].image} /></div>
+        <div><h2>Homepage slideshow is live</h2>
+          <p>The slideshow contains {heroSectors.length} sector slides and {galleryCount} gallery images. Scheduled banners take their place while active.</p>
         </div>
       </div>}
       <section className="adm-card">

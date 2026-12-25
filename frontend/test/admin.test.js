@@ -125,7 +125,7 @@ test('all admin links render their views and the editors load existing content',
 
 test('create, preview, hide and edit a homepage offer without changing the gallery', async () => {
   await visit('banners', 'Hero Banners')
-  assert.ok(document.body.textContent.includes('Gallery slideshow is live'))
+  assert.ok(document.body.textContent.includes('Homepage slideshow is live'))
   find('a[href="/admin#banners/new"]').click()
   await until(() => find('.adm-banner-editor'))
   const kind = find('.adm-banner-editor select')
@@ -157,7 +157,7 @@ test('create, preview, hide and edit a homepage offer without changing the galle
   assert.deepEqual(records.gallery, [photo])
 })
 
-test('the public homepage reads saved settings and only shows featured products, even with no slides', async () => {
+test('the homepage shows sectors, company figures and featured products even with an empty gallery', async () => {
   records['hero-banners'] = []
   settings.companyIntroduction = { en: 'Published introduction' }
   records.products = [
@@ -172,7 +172,18 @@ test('the public homepage reads saved settings and only shows featured products,
   assert.ok(find('#products').textContent.includes('Featured camera'))
   assert.ok(!find('#products').textContent.includes('Door phone'))
   assert.equal(find('#contact a[href^="mailto:"]').getAttribute('href'), 'mailto:store@example.test')
-  assert.equal(find('#home button'), null)
+  assert.deepEqual(Array.from(document.querySelectorAll('#about .stat strong'), el => el.textContent), ['12+', '28+', '1,057+'])
+  assert.equal(find('.benefits h2').textContent, 'Why Trinord?')
+  const sectorNames = ['Electronics & electrical supplies', 'Furniture & furnishings', 'School & office stationery', 'Textiles & garments', 'Lifestyle & office accessories']
+  const picker = find('#home .slide-number select')
+  assert.equal(picker.options.length, sectorNames.length)
+  for (const [index, name] of sectorNames.entries()) {
+    picker.value = String(index)
+    picker.dispatchEvent(new window.Event('change', { bubbles: true }))
+    await until(() => find('#home h1').textContent === name)
+    assert.ok(new URL(find('#home .hero-actions a').href).searchParams.get('text').includes(name))
+  }
+  assert.equal(find('#gallery img'), null)
   const form = find('#contact form')
   for (const [key, value] of Object.entries({ name: 'Test Customer', phone: '1234567890', subject: 'Product availability', message: 'Please send a price list.' })) {
     change(form.elements.namedItem(key), value)
@@ -237,6 +248,10 @@ test('active promotions replace only the hero, with a linked artwork slide and g
   assert.equal(find('#home .tr-artwork a').getAttribute('href'), '#contact')
   records['hero-banners'] = []
   document.dispatchEvent(new window.Event('visibilitychange'))
+  await until(() => find('#home .slide-number select')?.options.length === 6)
+  const slideshow = find('#home .slide-number select')
+  slideshow.selectedIndex = slideshow.options.length - 1
+  slideshow.dispatchEvent(new window.Event('change', { bubbles: true }))
   await until(() => find('#home h1')?.textContent === 'Showroom')
 })
 
@@ -269,8 +284,8 @@ test('header navigation scrolls to each section, including repeat clicks and lin
   }
   await navigateTo('contact')
   assert.equal(menu.getAttribute('aria-expanded'), 'false')
-  const order = ['home', 'products', 'business', 'gallery', 'about', 'contact']
-  const labels = ['Home', 'Products', 'Solutions', 'Gallery', 'About Us', 'Contact Us']
+  const order = ['home', 'about', 'business', 'products', 'gallery', 'contact']
+  const labels = ['Home', 'About Us', 'Solutions', 'Products', 'Gallery', 'Contact Us']
   for (const selector of ['#primary-nav a', '.footer-links a']) {
     const links = Array.from(document.querySelectorAll(selector))
     assert.deepEqual(links.map(link => (link.hash || link.pathname).slice(1)), order)
@@ -333,7 +348,7 @@ test('visitors can choose a solution, browse images, and open featured product d
   await until(() => find('#networking button') && find('#home .slide-number select'))
 
   const selection = find('#home .slide-number select')
-  selection.value = '1'
+  selection.selectedIndex = selection.options.length - 1
   selection.dispatchEvent(new window.Event('change', { bubbles: true }))
   await until(() => find('#home h1').textContent === 'Workshop')
   find('#networking button').click()

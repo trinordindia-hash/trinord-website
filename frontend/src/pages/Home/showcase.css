@@ -37,6 +37,19 @@
   object-position: 35% center;
 }
 
+@media (width >= 45rem), (max-height: 30rem) and (orientation: landscape) {
+  .showcase-photo.sector {
+    left: auto;
+    width: 62%;
+    object-position: center;
+    mask-image: linear-gradient(90deg, transparent, #000 40%);
+  }
+}
+.showcase-stage:has(.sector)::after {
+  background: linear-gradient(0deg, #020e20de, transparent 30%),
+    linear-gradient(90deg, #04122599 42%, transparent 64%);
+}
+
 .showcase-stage:has(.camera, .fire)::after {
   background: linear-gradient(0deg, #020d1eed, transparent 32%),
     linear-gradient(90deg, #041026ba, #05132777 37%, transparent 62%);
@@ -133,10 +146,11 @@
   .showcase-stage { padding-block: clamp(11.75rem, 56vw, 20rem) 6.5rem; min-height: auto }
   .showcase-photo { height: clamp(14rem, 68vw, 24rem); object-position: center }
   .showcase-photo.camera, .showcase-photo.fire { object-position: right center }
-  .showcase-stage::after, .showcase-stage:has(.camera, .fire)::after {
+  .showcase-stage::after, .showcase-stage:has(.camera, .fire, .sector)::after {
     background: linear-gradient(to top, #041225, transparent 65%);
     height: clamp(14rem, 68vw, 24rem);
   }
+  .showcase-stage:has(.sector)::after { background: linear-gradient(to top, #041225, transparent 46%) }
   .slide-intro h1 { font-size: clamp(2.15rem, 9vw, 3.125rem); width: 100%; margin-block: .875rem }
   .slide-intro p { width: 100%; font-size: .975rem }
   .hero-actions { gap: .625rem; margin-top: 1.5rem }
@@ -151,11 +165,16 @@
 @media (width < 22.5rem) {
   .hero-actions .action { padding-inline: .6rem; gap: .35rem; font-size: .8rem }
 }
+@media (width < 45rem) and (height < 43rem) and (orientation: portrait) {
+  .showcase-stage:has(.sector) .hero-actions { padding-right: 3.75rem }
+  .showcase-stage:has(.sector) .hero-actions .action { padding-inline: .5rem }
+  .showcase-stage:has(.sector) .hero-actions svg { display: none }
+}
 @media (max-height: 30rem) and (orientation: landscape) {
   .showcase-stage { min-height: 22rem; padding-block: 2rem 6rem }
-  .showcase-photo, .showcase-stage::after, .showcase-stage:has(.camera, .fire)::after { height: 100% }
+  .showcase-photo, .showcase-stage::after, .showcase-stage:has(.camera, .fire, .sector)::after { height: 100% }
   .showcase-photo.camera { object-position: 26% center }
-  .showcase-stage::after, .showcase-stage:has(.camera, .fire)::after { background: linear-gradient(90deg, #031127ee, #031127c4 47%, #03112722) }
+  .showcase-stage::after, .showcase-stage:has(.camera, .fire, .sector)::after { background: linear-gradient(90deg, #031127ee, #031127c4 47%, #03112722) }
   .slide-intro h1 { font-size: 2rem; width: 62%; margin-block: .6rem }
   .slide-intro p { width: 60%; font-size: .9rem }
   .hero-actions { margin-top: 1rem }
